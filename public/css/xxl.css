@@ -1,0 +1,107 @@
+@charset "UTF-8";
+
+body {
+  overflow-x: hidden;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+:root {
+  /* Header & Paragraph Variables */
+  /* Font families */
+  --header-font: "Inter", sans-serif;
+  --paragraph-font: "Poppins", sans-serif;
+
+  /* Header text sizes */
+  --h1-size: 75px;
+  --h2-size: 64px;
+  --h3-size: 20px;
+
+  /* Paragraph text size */
+  --p-size: 16px;
+
+  /* Colors for white background section */
+  --header-main-color: #000;
+  --header-highlight-color: #036dee;
+  --paragraph-color: #34352f;
+  --background-white: #fff;
+
+  /* Colors for dark background section */
+  --header-dark-color: #fff;
+  --paragraph-dark-color: #fff;
+  --background-dark: #000;
+}
+
+.navbar {
+  padding-top: 10px;
+  padding-bottom: 10px;
+  border-radius: 50px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  margin-top: 10px;
+  margin-left: 5%;
+  margin-right: 5%;
+}
+.navbar .navbar-brand img {
+  max-width: 54px;
+  height: auto;
+}
+.navbar .navbar-brand {
+  margin-right: 0px;
+}
+.navbar .product_name {
+  color: #000 !important;
+  text-align: start;
+  font-size: 25px;
+  font-weight: 700;
+  margin-bottom: 0px;
+}
+.navbar .product_sub_name {
+  color: #5f6368 !important;
+  text-align: start;
+  font-size: 14.5px;
+  font-weight: 700;
+  margin-bottom: 0px;
+}
+
+.nav-item.active {
+  background-color: #ffffff;
+  border-radius: 40px;
+}
+.nav-item.active a {
+  color: #000 !important;
+}
+.nav-item {
+  font-size: 18px !important;
+  padding: 8px 30px;
+}
+
+.nav-item .nav-icon {
+  fill: white;
+  transition: fill 0.3s ease;
+}
+
+.nav-item.active {
+  background-color: #ffffff;
+  border-radius: 40px;
+}
+
+.nav-item.active .nav-icon {
+  fill: black;
+}
+.request-demo-btn {
+  border-radius: 50px;
+  border: 2px solid #3478f5;
+  background: #3478f5;
+  backdrop-filter: blur(10px);
+  color: #fff !important;
+  font-size: 18px;
+  font-weight: 400;
+  padding: 16.5px 23px;
+  text-decoration: none;
+}
