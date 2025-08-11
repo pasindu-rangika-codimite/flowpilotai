@@ -277,10 +277,62 @@ p {
 
 /* sec-type-1 */
 .sec-type-1 {
-  padding-top: 150px;
+  overflow: hidden;
+  padding-top: 180px;
   background: rgba(3, 109, 238, 0.06);
+  position: relative;
 }
 
+@media (min-width: 1920px) {
+  .sec-type-1 .bg-img-2 {
+    right: 20%;
+  }
+  .sec-type-1 .bg-img-1 {
+    right: 30%;
+  }
+  .sec-type-1 .bg-img-3 {
+    right: 35%;
+    top: 26%;
+  }
+}
+
+@media (min-width: 1280px) and (max-width: 1536px) {
+  .sec-type-1 .bg-img-2 {
+    right: 13%;
+  }
+  .sec-type-1 .bg-img-1 {
+    right: 25%;
+  }
+  .sec-type-1 .bg-img-3 {
+    right: 32%;
+    top: 25.5%;
+  }
+}
+
+.sec-type-1 .bg-img-1 {
+  position: absolute;
+  top: 11%;
+  width: fit-content;
+  height: auto;
+  z-index: -1;
+  transform-origin: center;
+}
+.sec-type-1 .bg-img-2 {
+  position: absolute;
+  top: 27%;
+  width: fit-content;
+  height: auto;
+  z-index: -1;
+  transform-origin: center;
+}
+.sec-type-1 .bg-img-3 {
+  position: absolute;
+
+  width: fit-content;
+  height: auto;
+  z-index: -1;
+  transform-origin: center;
+}
 .sec-type-1 .title {
   text-align: center;
   padding-bottom: 10px;
