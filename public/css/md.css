@@ -1,2 +1,36 @@
 @media (max-width: 991.98px) {
+  .sec-type-3 .bg-img-4 {
+    display: none;
+  }
+  .sec-type-3 {
+    padding-top: 60px;
+  }
+  .sec-type-4 {
+    padding-top: 60px;
+  }
+  .sec-type-5 {
+    padding-top: 60px;
+  }
+  .sec-type-5 .bg-img-6 {
+    display: none;
+  }
+  .sec-type-5 .bg-img-5 {
+    display: none;
+  }
+  .sec-type-3 .feature-item-1,
+  .sec-type-3 .feature-item-2,
+  .sec-type-3 .feature-item-3 {
+    margin-bottom: 30px;
+  }
+
+  .sec-type-3 .feature-title {
+    font-size: 24px !important;
+    padding-bottom: 10px;
+  }
+  .explore-btn {
+    margin-top: 20px;
+  }
+  .sec-type-4 .blog-card {
+    margin-bottom: 40px;
+  }
 }

@@ -1,2 +1,34 @@
 @media (max-width: 1199.98px) {
+  :root {
+    /* Header text sizes */
+    --h1-size: 60px;
+    --h2-size: 54px;
+    --h3-size: 20px;
+    /* Paragraph text size */
+    --p-size: 16px;
+  }
+  .sec-type-1 {
+    padding-top: 100px;
+  }
+
+  .sec-type-1 .bg-img-1 {
+    display: none;
+  }
+  .sec-type-1 .bg-img-2 {
+    display: none;
+  }
+  .sec-type-1 .bg-img-3 {
+    display: none;
+  }
+  .search-input {
+    width: 60%;
+  }
+  .navbar {
+    padding-left: 0%;
+    padding-right: 0%;
+  }
+  .request-demo-btn {
+    font-size: 14px;
+    text-align: center;
+  }
 }
