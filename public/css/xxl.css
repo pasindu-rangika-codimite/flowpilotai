@@ -368,6 +368,8 @@ p {
 .sec-type-3 {
   background: #272626;
   padding: 100px 0 20px 0px;
+  position: relative;
+  overflow: hidden;
 }
 .sec-type-3 .title {
   padding: 10px 0px;
@@ -382,6 +384,14 @@ p {
 .sec-type-3 .feature-title {
   font-size: 24px !important;
   padding-bottom: 20px;
+}
+.sec-type-3 .bg-img-4 {
+  position: absolute;
+  top: 6%;
+  width: fit-content;
+  height: auto;
+  transform-origin: center;
+  left: 0%;
 }
 
 /* Feature items margin - first and second feature items only */
@@ -426,6 +436,7 @@ p {
 .sec-type-5 {
   background: #272626;
   padding: 100px 0 50px 0px;
+  position: relative;
 }
 .sec-type-5 .title {
   padding: 10px 0px;
@@ -433,7 +444,22 @@ p {
 .sec-type-5 .des {
   padding-bottom: 90px;
 }
-
+.sec-type-5 .bg-img-5 {
+  position: absolute;
+  top: 0%;
+  width: fit-content;
+  height: auto;
+  right: 0%;
+  height: auto;
+}
+.sec-type-5 .bg-img-6 {
+  position: absolute;
+  bottom: 0%;
+  width: fit-content;
+  height: auto;
+  left: 0%;
+  height: auto;
+}
 /* FAQ Styles */
 .faq-container {
   margin-bottom: 60px;
