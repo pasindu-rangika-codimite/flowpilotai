@@ -393,6 +393,14 @@ p {
   transform-origin: center;
   left: 0%;
 }
+.sec-type-3 .bg-img-5 {
+  position: absolute;
+  bottom: 0%;
+  width: fit-content;
+  height: auto;
+  transform-origin: center;
+  left: 3%;
+}
 
 /* Feature items margin - first and second feature items only */
 .sec-type-3 .feature-item-1,
@@ -404,6 +412,29 @@ p {
 
 .sec-type-4 {
   padding: 100px 0px;
+  overflow: hidden;
+  position: relative;
+}
+.sec-type-4 .bg-img-8 {
+  position: absolute;
+  bottom: -5%;
+  left: 0%;
+}
+.sec-type-4 .explore-btn {
+  background: var(--header-highlight-color) !important;
+}
+.sec-type-4 .bg-img-8 img {
+  width: 150px;
+  height: auto;
+}
+.sec-type-4 .bg-img-9 {
+  position: absolute;
+  top: 0%;
+  right: 0%;
+}
+.sec-type-4 .bg-img-9 img {
+  width: 150px;
+  height: auto;
 }
 .sec-type-4 .title {
   padding: 10px 0px;
