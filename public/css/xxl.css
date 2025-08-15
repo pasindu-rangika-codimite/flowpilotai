@@ -810,3 +810,342 @@ p {
   text-decoration: none !important;
   font-family: var(--header-font) !important;
 }
+
+/* ============================================
+   SEC-TYPE-2: SETUP STEPS SECTION - ENHANCED
+   ============================================ */
+
+.sec-type-2 {
+  padding: 120px 0;
+  background: linear-gradient(
+    135deg,
+    rgba(3, 109, 238, 0.02) 0%,
+    rgba(255, 255, 255, 1) 50%,
+    rgba(3, 109, 238, 0.02) 100%
+  );
+  position: relative;
+  overflow: hidden;
+}
+
+.sec-type-2 .title {
+  padding: 10px 0px;
+}
+
+.sec-type-2 .des {
+  padding-bottom: 90px;
+}
+
+/* Steps Container */
+.steps-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* Horizontal Timeline */
+.steps-timeline-horizontal {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  position: relative;
+  gap: 40px;
+}
+
+/* Enhanced Timeline Line */
+.timeline-line {
+  position: absolute;
+  top: 40px;
+  left: 60px;
+  right: 60px;
+  height: 4px;
+  background: rgba(149, 197, 255, 0.3);
+  border-radius: 2px;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.timeline-line-progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--header-highlight-color), #4a8ef7, var(--header-highlight-color));
+  border-radius: 2px;
+  box-shadow: 0 0 10px rgba(3, 109, 238, 0.5);
+}
+
+/* Step Items */
+.step-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  transition: all 0.3s ease;
+  opacity: 1; /* Ensure visibility */
+  transform: none; /* Ensure no initial transform */
+}
+
+.step-item.step-visible {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+.step-item.animate-in {
+  animation: slideInScale 0.6s ease-out forwards;
+}
+
+@keyframes slideInScale {
+  0% {
+    opacity: 0;
+    transform: translateY(30px) scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.step-item:hover {
+  transform: translateY(-10px);
+}
+
+/* Enhanced Step Circles */
+.step-circle {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--header-highlight-color), #4a8ef7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 30px;
+  box-shadow:
+    0 8px 25px rgba(3, 109, 238, 0.3),
+    0 0 0 4px rgba(255, 255, 255, 1),
+    0 0 0 8px rgba(3, 109, 238, 0.1);
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.step-circle:hover {
+  transform: scale(1.1);
+  box-shadow:
+    0 12px 35px rgba(3, 109, 238, 0.4),
+    0 0 0 4px rgba(255, 255, 255, 1),
+    0 0 0 12px rgba(3, 109, 238, 0.2);
+}
+
+.step-circle::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  animation: shimmer 3s linear infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%) translateY(-100%) rotate(45deg);
+  }
+  100% {
+    transform: translateX(100%) translateY(100%) rotate(45deg);
+  }
+}
+
+.step-number {
+  font-family: var(--header-font);
+  font-size: 32px;
+  font-weight: 700;
+  color: white;
+  position: relative;
+  z-index: 2;
+}
+
+/* Circle Effects */
+.circle-glow {
+  position: absolute;
+  top: -20px;
+  left: -20px;
+  right: -20px;
+  bottom: -20px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(3, 109, 238, 0.2) 0%, transparent 70%);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.pulse-ring {
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  right: -10px;
+  bottom: -10px;
+  border: 2px solid var(--header-highlight-color);
+  border-radius: 50%;
+  opacity: 0;
+  animation: ripple 2s linear infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(0.8);
+    opacity: 0.4;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.1;
+  }
+}
+
+@keyframes ripple {
+  0% {
+    transform: scale(0.8);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+/* Step Content */
+.step-content {
+  max-width: 280px;
+  transition: all 0.3s ease;
+}
+
+.step-item:hover .step-content {
+  transform: translateY(-5px);
+}
+
+.step-title {
+  font-family: var(--header-font);
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--heading-color);
+  margin-bottom: 15px;
+  position: relative;
+}
+
+.step-title::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  background: var(--header-highlight-color);
+  transition: width 0.3s ease;
+}
+
+.step-item:hover .step-title::after {
+  width: 100%;
+}
+
+.step-description {
+  font-family: var(--paragraph-font);
+  font-size: 16px;
+  color: var(--paragraph-color);
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+/* Step Icons */
+.step-icon {
+  opacity: 0;
+  transform: translateY(10px) scale(0.8);
+  transition: all 0.3s ease;
+  color: var(--header-highlight-color);
+}
+
+/* Make step items clickable */
+.step-item {
+  cursor: pointer;
+  user-select: none;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.step-item:hover .step-icon {
+  opacity: 0.6;
+  transform: translateY(0) scale(0.9);
+}
+
+/* Non-active steps styling */
+.step-item:not(.active-step) .step-title {
+  color: #666;
+  transition: color 0.3s ease;
+}
+
+.step-item:not(.active-step) .step-description {
+  color: #888;
+  transition: color 0.3s ease;
+}
+
+.step-item:not(.active-step) .step-circle {
+  background: #f8f9fa;
+  border: 2px solid #dee2e6;
+  transition: all 0.3s ease;
+}
+
+.step-item:not(.active-step) .step-number {
+  color: #6c757d;
+  transition: color 0.3s ease;
+}
+
+/* Active Step Enhancement */
+.active-step .step-circle {
+  animation: activeGlow 2s ease-in-out infinite;
+  transform: scale(1.1);
+}
+
+.active-step .step-title {
+  color: var(--header-highlight-color);
+  font-weight: 600;
+}
+
+.active-step .step-description {
+  color: #333;
+}
+
+.active-step .step-icon {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  animation: bounce 1s ease-in-out infinite;
+}
+
+@keyframes activeGlow {
+  0%,
+  100% {
+    box-shadow:
+      0 8px 25px rgba(3, 109, 238, 0.3),
+      0 0 0 4px rgba(255, 255, 255, 1),
+      0 0 0 8px rgba(3, 109, 238, 0.1);
+  }
+  50% {
+    box-shadow:
+      0 12px 35px rgba(3, 109, 238, 0.5),
+      0 0 0 4px rgba(255, 255, 255, 1),
+      0 0 0 12px rgba(3, 109, 238, 0.3);
+  }
+}
+
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}

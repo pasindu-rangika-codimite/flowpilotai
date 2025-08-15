@@ -19,6 +19,11 @@
       integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
       crossorigin="anonymous"
     />
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    <!-- Custom Animations CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+
     <script
       src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
       integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
@@ -224,7 +229,97 @@
     </section>
     <section class="sec-type-2">
       <div class="container">
-        <div class="row justify-content-center"></div>
+        <div class="row justify-content-center">
+          <div class="col-12 text-center">
+            <div class="tag" data-aos="fade-down" data-aos-delay="100">Setup</div>
+            <h2 class="title" data-aos="fade-up" data-aos-delay="200">Get Started in <span>3 Easy Steps</span></h2>
+            <h3 class="des" data-aos="fade-up" data-aos-delay="300">
+              Set up Virtualized Connect in minutes. No complex configs, No hassle.
+            </h3>
+          </div>
+        </div>
+        <div class="row justify-content-center">
+          <div class="col-12">
+            <div class="steps-container">
+              <!-- Horizontal Timeline -->
+              <div class="steps-timeline-horizontal">
+                <div class="timeline-line">
+                  <div class="timeline-line-progress"></div>
+                </div>
+
+                <!-- Step 1 -->
+                <div
+                  class="step-item step-visible active-step"
+                  data-aos="zoom-in"
+                  data-aos-delay="600"
+                  onclick="selectStep(1)"
+                >
+                  <div class="step-circle">
+                    <span class="step-number">01</span>
+                    <div class="circle-glow"></div>
+                    <div class="pulse-ring"></div>
+                  </div>
+                  <div class="step-content">
+                    <h3 class="step-title">Connect</h3>
+                    <p class="step-description">Link your Windows servers (on-prem or Azure)</p>
+                    <div class="step-icon">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none">
+                        <path
+                          d="M12 2C13.1 2 14 2.9 14 4C14 5.1 13.1 6 12 6C10.9 6 10 5.1 10 4C10 2.9 10.9 2 12 2ZM21 9V7L15 7.5V9M15 11.5C15.8 11.5 16.5 12.2 16.5 13V16.5C16.5 17.3 15.8 18 15 18C14.2 18 13.5 17.3 13.5 16.5V13C13.5 12.2 14.2 11.5 15 11.5M9.5 11.5C10.3 11.5 11 12.2 11 13V16.5C11 17.3 10.3 18 9.5 18C8.7 18 8 17.3 8 16.5V13C8 12.2 8.7 11.5 9.5 11.5ZM8 7.5V9H3V7L8 7.5ZM12 7.5C11.2 7.5 10.5 8.2 10.5 9V22H13.5V9C13.5 8.2 12.8 7.5 12 7.5Z"
+                          fill="currentColor"
+                        />
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="step-item step-visible" data-aos="zoom-in" data-aos-delay="800" onclick="selectStep(2)">
+                  <div class="step-circle">
+                    <span class="step-number">02</span>
+                    <div class="circle-glow"></div>
+                    <div class="pulse-ring"></div>
+                  </div>
+                  <div class="step-content">
+                    <h3 class="step-title">Configure</h3>
+                    <p class="step-description">Set up your virtual apps and desktops (VAD, VDI, AVD)</p>
+                    <div class="step-icon">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none">
+                        <path
+                          d="M12 1L3 5V11C3 16.55 6.84 21.74 12 23C17.16 21.74 21 16.55 21 11V5L12 1ZM10 17L6 13L7.41 11.59L10 14.17L16.59 7.58L18 9L10 17Z"
+                          fill="currentColor"
+                        />
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="step-item step-visible" data-aos="zoom-in" data-aos-delay="1000" onclick="selectStep(3)">
+                  <div class="step-circle">
+                    <span class="step-number">03</span>
+                    <div class="circle-glow"></div>
+                    <div class="pulse-ring"></div>
+                  </div>
+                  <div class="step-content">
+                    <h3 class="step-title">Access</h3>
+                    <p class="step-description">
+                      Our team accesses their Windows environments from Chromebooks instantly
+                    </p>
+                    <div class="step-icon">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none">
+                        <path
+                          d="M20,18C20.5,18 21,17.5 21,17C21,16.5 20.5,16 20,16C19.5,16 19,16.5 19,17C19,17.5 19.5,18 20,18ZM15,12H17L19.5,9.5C19.9,9.1 19.9,8.4 19.5,8C19.1,7.6 18.4,7.6 18,8L15.5,10.5L13.5,8.5C13.1,8.1 12.4,8.1 12,8.5C11.6,8.9 11.6,9.6 12,10L15,12ZM4,6H10V4H4A2,2 0 0,0 2,6V18A2,2 0 0,0 4,20H16A2,2 0 0,0 18,18V12H16V18H4V6Z"
+                          fill="currentColor"
+                        />
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
     <section class="sec-type-3 dark-section">
@@ -702,6 +797,116 @@
               toggle.classList.add("bi-x");
             }
           });
+        });
+      });
+    </script>
+
+    <!-- AOS Animation Library JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!-- GSAP Animation Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <script>
+      // Initialize AOS with simpler settings
+      AOS.init({
+        duration: 800,
+        offset: 100,
+        once: false,
+        disable: false,
+      });
+
+      // Simple fallback - ensure steps are visible
+      document.addEventListener("DOMContentLoaded", function () {
+        const steps = document.querySelectorAll(".step-item");
+        steps.forEach((step, index) => {
+          step.style.opacity = "1";
+          step.style.transform = "none";
+
+          // Add a simple delay for visual effect
+          setTimeout(() => {
+            step.classList.add("animate-in");
+          }, index * 200);
+        });
+
+        // Simple timeline progress animation
+        setTimeout(() => {
+          const progressLine = document.querySelector(".timeline-line-progress");
+          if (progressLine) {
+            progressLine.style.width = "100%";
+            progressLine.style.transition = "width 2s ease-out";
+          }
+        }, 1000);
+      });
+
+      // GSAP animations (with error handling)
+      try {
+        if (typeof gsap !== "undefined") {
+          gsap.registerPlugin(ScrollTrigger);
+
+          // Floating animation for step circles
+          gsap.to(".step-circle", {
+            y: -10,
+            duration: 2,
+            ease: "power1.inOut",
+            yoyo: true,
+            repeat: -1,
+            stagger: 0.3,
+          });
+        }
+      } catch (e) {
+        console.log("GSAP not loaded, using CSS animations instead");
+      }
+
+      // Step Selection Functionality
+      function selectStep(stepNumber) {
+        // Remove active class from all steps
+        document.querySelectorAll(".step-item").forEach((step) => {
+          step.classList.remove("active-step");
+        });
+
+        // Add active class to clicked step
+        const selectedStep = document.querySelectorAll(".step-item")[stepNumber - 1];
+        selectedStep.classList.add("active-step");
+
+        // Add a subtle animation to indicate selection
+        selectedStep.style.transform = "scale(1.05)";
+        setTimeout(() => {
+          selectedStep.style.transform = "";
+        }, 200);
+      }
+
+      // Initialize on page load - different default for desktop vs mobile
+      document.addEventListener("DOMContentLoaded", function () {
+        // Check if desktop (screen width > 768px) or mobile
+        const isDesktop = window.innerWidth > 768;
+        const defaultStepIndex = isDesktop ? 1 : 0; // Desktop: 2nd step (index 1), Mobile: 1st step (index 0)
+
+        // Set default active step based on device
+        document.querySelectorAll(".step-item").forEach((step, index) => {
+          if (index === defaultStepIndex) {
+            step.classList.add("active-step");
+          } else {
+            step.classList.remove("active-step");
+          }
+        });
+
+        // Update default step if window is resized
+        window.addEventListener("resize", function () {
+          const currentIsDesktop = window.innerWidth > 768;
+          const newDefaultIndex = currentIsDesktop ? 1 : 0;
+
+          // Only update if no step is currently active (page just loaded)
+          const hasActiveStep = document.querySelector(".step-item.active-step");
+          if (!hasActiveStep) {
+            document.querySelectorAll(".step-item").forEach((step, index) => {
+              if (index === newDefaultIndex) {
+                step.classList.add("active-step");
+              } else {
+                step.classList.remove("active-step");
+              }
+            });
+          }
         });
       });
     </script>
