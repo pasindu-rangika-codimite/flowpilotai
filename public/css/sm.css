@@ -290,4 +290,14 @@
     transform: scale(1.05) !important; /* Reduced hover scale for mobile */
     opacity: 0.5 !important;
   }
+  .pagination {
+    gap: 4px;
+  }
+
+  .page-link {
+    min-width: 36px;
+    height: 36px;
+    padding: 6px 10px;
+    font-size: 13px;
+  }
 }
