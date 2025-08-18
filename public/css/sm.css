@@ -300,4 +300,51 @@
     padding: 6px 10px;
     font-size: 13px;
   }
+  .sec-type-8 {
+    padding: 50px 0px;
+  }
+  .sec-type-8 .bottom-line-blog {
+    flex-direction: column;
+  }
+  .sec-type-8 .separate-line {
+    display: none;
+  }
+  .sec-type-8 .blog-title {
+    text-align: center;
+  }
+  .sec-type-8 .blog-recently-des {
+    padding-top: 20px;
+    text-align: center;
+  }
+
+  .sec-type-8 .read-more {
+    margin: 0 auto;
+  }
+  .sec-type-8 .title {
+    text-align: center;
+  }
+  .sec-type-8 .blog-date-wrap {
+    justify-content: center;
+  }
+  .sec-type-8 .blog-tag.recently-2,
+  .sec-type-8 .blog-tag.recently-3 {
+    text-align: center !important;
+  }
+  .sec-type-8 .blog-title-recently-2,
+  .sec-type-8 .blog-title-recently-3 {
+    text-align: center;
+  }
+  .sec-type-8 .blog-des-recently-2,
+  .sec-type-8 .blog-des-recently-3 {
+    text-align: center;
+  }
+  .sec-type-8 .subcription-card .subscribe-btn {
+    border-radius: 10px !important;
+  }
+  .sec-type-8 .subcription-card .email-input-group {
+    flex-direction: column;
+  }
+  .sec-type-8 .subcription-card .email-input {
+    text-align: center;
+  }
 }
