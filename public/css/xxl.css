@@ -522,7 +522,7 @@ p {
 /* sec-type-3 */
 .sec-type-3 {
   background: #272626;
-  padding: 100px 0 20px 0px;
+  padding: 100px 0px;
   position: relative;
   overflow: hidden;
 }
@@ -1179,7 +1179,7 @@ p {
 }
 
 .sec-type-8 {
-  padding: 100px 0px;
+  padding: 100px 0px 0px 0px;
 }
 .sec-type-8 .content-side {
   padding: 47px 26px;
