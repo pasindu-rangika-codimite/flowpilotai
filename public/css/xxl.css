@@ -1516,5 +1516,121 @@ p {
 .next-link svg {
   stroke: currentColor;
 }
+.sec-type-9 {
+  padding-top: 180px;
+}
+.sec-type-9 .blog-title {
+  color: #000;
+  text-align: center;
+  font-weight: 400;
+  padding-bottom: 60px;
+}
+.sec-type-9 .img-wrap img {
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.sec-type-9 .date-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sec-type-9 .date {
+  margin-bottom: 0px;
+}
+
+.sec-type-9 .divider {
+  border: 1px solid #3b3b3b;
+  margin: 0px 8px;
+  height: 24px;
+}
+.sec-type-9 .tag {
+  display: flex;
+  padding: 10px;
+  justify-content: center;
+  align-items: center;
+  margin-left: 8px;
+  background: #2e2e2e;
+}
+.sec-type-9 .tag-name {
+  color: #f0f6fe;
+  font-size: 12px;
+  font-weight: 500;
+  margin-bottom: 0px;
+}
+.sec-type-9 .left-wrap {
+  display: flex;
+  align-items: center;
+}
+.sec-type-9 .details-line {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 60px;
+}
+.sec-type-9 .blog-h-tag {
+  margin-bottom: 18px;
+}
+.sec-type-9 .author-section {
+  padding-top: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  position: relative;
+}
+
+.sec-type-9 .author-section::before,
+.sec-type-9 .author-section::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background-color: #efefef;
+}
+
+.author-content {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-shrink: 0;
+}
+
+.author-profile {
+  flex-shrink: 0;
+}
+
+.author-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.author-info {
+  flex: 1;
+}
+
+.author-name {
+  color: #000000;
+  font-family: "Inter", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 2px;
+  margin-top: 0;
+  line-height: 1.2;
+}
+
+.author-title {
+  color: #666666;
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  margin-bottom: 0;
+  margin-top: 0;
+  line-height: 1.2;
+}
 
 /* Responsive pagination */
