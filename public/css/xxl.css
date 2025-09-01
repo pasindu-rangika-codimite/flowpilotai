@@ -1681,3 +1681,37 @@ p {
 .sec-type-10 .feature-card-title {
   padding-bottom: 10px;
 }
+.faq-page {
+  background-color: #fff !important;
+}
+.faq-page .btn-wrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+.faq-page .faq-categories {
+  display: flex;
+  width: fit-content;
+
+  padding: 10px 20px;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 60px;
+  border-radius: 50px;
+  background: #f5f5f5;
+  outline: none;
+  border: none;
+  color: #7e7e7e;
+}
+.faq-page .faq-categories.active {
+  border-radius: 50px;
+  background: #036dee;
+  color: #fff;
+}
+
+.faq-page--2 .des {
+  padding-bottom: 30px !important;
+}

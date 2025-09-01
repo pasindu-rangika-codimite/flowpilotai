@@ -42,4 +42,20 @@
   .sec-type-3 .bg-img-5 {
     display: none;
   }
+
+  /* FAQ Page Responsive - Medium Devices */
+  .faq-page .btn-wrap {
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 100%;
+  }
+
+  .faq-page .faq-categories {
+    padding: 8px 14px;
+    font-size: 13px;
+    margin-bottom: 10px;
+    min-width: fit-content;
+    white-space: nowrap;
+  }
 }
