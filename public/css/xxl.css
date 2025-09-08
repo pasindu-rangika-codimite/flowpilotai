@@ -66,7 +66,10 @@ h3 span,
 h4 span,
 h5 span,
 h6 span {
-  color: var(--header-highlight-color);
+  background: linear-gradient(93deg, #5aaaff 47.06%, #036dee 92.51%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 /* Global Paragraph Styles */
@@ -798,6 +801,7 @@ p {
 /* sec-type-6 */
 .sec-type-6 {
   padding: 60px 0px;
+  background-color: #f0f6fe;
 }
 .sec-type-6 .title {
   padding: 24px 0px;
@@ -1181,6 +1185,9 @@ p {
 .sec-type-8 {
   padding: 100px 0px 0px 0px;
 }
+.faq-page--3 {
+  padding: 100px 0px 60px 0px !important;
+}
 .sec-type-8 .content-side {
   padding: 47px 26px;
   border-radius: 10px 0 0 10px;
@@ -1193,6 +1200,9 @@ p {
   padding-bottom: 15px;
   margin-bottom: 0px;
   text-align: center;
+}
+.faq-page--3 .explore-btn {
+  background: var(--header-highlight-color) !important;
 }
 .sec-type-8 .blog-title {
   color: #fff;
@@ -1714,4 +1724,51 @@ p {
 
 .faq-page--2 .des {
   padding-bottom: 30px !important;
+}
+.feature-cards .title {
+  text-align: start !important;
+}
+.feature-cards .des {
+  text-align: start !important;
+}
+.feature-cards .tag {
+  margin: unset;
+}
+.feature-cards .icon-wrap {
+  width: 56px;
+  height: 56px;
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  border-radius: 100%;
+  margin-bottom: 30px;
+  background-color: var(--header-highlight-color);
+}
+.feature-cards .card-title {
+  color: #000;
+  font-size: 24px;
+  font-weight: 600;
+  padding-bottom: 15px;
+}
+
+.feature-cards .card-title span {
+  font-size: 16px;
+  color: #000 !important;
+  background: none !important;
+  -webkit-text-fill-color: #000 !important;
+  background-clip: unset !important;
+  -webkit-background-clip: unset !important;
+}
+.feature-cards .card-des {
+  color: #1e1e1e;
+  font-size: 14px;
+  font-weight: 400;
+}
+.feature-cards .card {
+  min-height: 300px;
+  padding: 40px 20px;
+  border-radius: 10px;
+  border: 1px solid #eaeaea;
+  background: #fff;
+  margin-bottom: 30px;
 }

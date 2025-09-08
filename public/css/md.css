@@ -58,4 +58,7 @@
     min-width: fit-content;
     white-space: nowrap;
   }
+  .feature-cards .card {
+    min-height: 260px;
+  }
 }

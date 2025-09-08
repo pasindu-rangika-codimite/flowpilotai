@@ -76,4 +76,7 @@
   .faq-accordion {
     margin-top: 30px;
   }
+  .feature-cards .card {
+    min-height: 400px;
+  }
 }
