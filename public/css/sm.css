@@ -347,4 +347,28 @@
   .sec-type-8 .subcription-card .email-input {
     text-align: center;
   }
+  .modal .form-title {
+    text-align: center;
+  }
+  .modal .title {
+    text-align: center;
+    font-size: 30px;
+  }
+
+  .modal .des {
+    text-align: center;
+    font-size: 16px;
+  }
+  .modal .c-icon-wrap {
+    display: none;
+  }
+  .modal .contact-details {
+    justify-content: center;
+  }
+  .modal .email-title {
+    text-align: center;
+  }
+  .modal .email {
+    text-align: center;
+  }
 }

@@ -109,12 +109,94 @@
                   </svg>
                 </button>
               </div>
-              <a href="#" class="request-demo-btn">Try Virtualized Connect</a>
+              <a href="#" id="openModal" class="request-demo-btn" onclick="openModal(event)">Try Virtualized Connect</a>
             </div>
           </div>
         </div>
       </nav>
     </header>
+    <!-- request modal script	   -->
+    <script>
+      function openModal(event) {
+        event.preventDefault();
+        document.getElementById("demoModal").style.display = "block";
+        document.getElementById("demoModal").style.overflow = "hidden";
+        document.getElementById("body").style.overflow = "hidden";
+      }
+
+      function closeModal() {
+        document.getElementById("demoModal").style.display = "none";
+        document.getElementById("demoModal").style.overflow = "auto";
+        document.getElementById("body").style.overflow = "auto";
+      }
+      window.onclick = function (event) {
+        if (event.target == document.getElementById("demoModal")) {
+          closeModal();
+        }
+      };
+    </script>
+    <div id="demoModal" class="modal">
+      <div class="modal-content">
+        <span class="close-icon" onclick="closeModal()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path
+              d="M18.3 5.71001C18.2075 5.61731 18.0976 5.54376 17.9766 5.49358C17.8556 5.4434 17.726 5.41757 17.595 5.41757C17.464 5.41757 17.3343 5.4434 17.2134 5.49358C17.0924 5.54376 16.9825 5.61731 16.89 5.71001L12 10.59L7.11 5.70001C7.01741 5.60743 6.9075 5.53399 6.78654 5.48388C6.66557 5.43378 6.53593 5.40799 6.405 5.40799C6.27406 5.40799 6.14442 5.43378 6.02345 5.48388C5.90249 5.53399 5.79258 5.60743 5.69999 5.70001C5.60741 5.79259 5.53397 5.9025 5.48387 6.02347C5.43376 6.14443 5.40797 6.27408 5.40797 6.40501C5.40797 6.53594 5.43376 6.66559 5.48387 6.78655C5.53397 6.90752 5.60741 7.01743 5.69999 7.11001L10.59 12L5.69999 16.89C5.60741 16.9826 5.53397 17.0925 5.48387 17.2135C5.43376 17.3344 5.40797 17.4641 5.40797 17.595C5.40797 17.7259 5.43376 17.8556 5.48387 17.9766C5.53397 18.0975 5.60741 18.2074 5.69999 18.3C5.79258 18.3926 5.90249 18.466 6.02345 18.5161C6.14442 18.5662 6.27406 18.592 6.405 18.592C6.53593 18.592 6.66557 18.5662 6.78654 18.5161C6.9075 18.466 7.01741 18.3926 7.11 18.3L12 13.41L16.89 18.3C16.9826 18.3926 17.0925 18.466 17.2135 18.5161C17.3344 18.5662 17.4641 18.592 17.595 18.592C17.7259 18.592 17.8556 18.5662 17.9765 18.5161C18.0975 18.466 18.2074 18.3926 18.3 18.3C18.3926 18.2074 18.466 18.0975 18.5161 17.9766C18.5662 17.8556 18.592 17.7259 18.592 17.595C18.592 17.4641 18.5662 17.3344 18.5161 17.2135C18.466 17.0925 18.3926 16.9826 18.3 16.89L13.41 12L18.3 7.11001C18.68 6.73001 18.68 6.09001 18.3 5.71001Z"
+              fill="#A0A0A0"
+            />
+          </svg>
+        </span>
+        <div class="form-wrap">
+          <div class="row">
+            <div class="col-12 col-xl-6">
+              <h3 class="title">
+                Get Started with <br />
+                <span>Virtualized Connect</span>
+              </h3>
+              <p class="des">
+                The contact form should be designed to capture necessary information for a sales inquiry or a demo
+                request, while being concise to maximize completion rates. 
+              </p>
+              <div class="contact-details">
+                <div class="c-icon-wrap">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 50 50" fill="none">
+                    <path
+                      d="M45.8332 12.4997C45.8332 10.208 43.9582 8.33301 41.6665 8.33301H8.33317C6.0415 8.33301 4.1665 10.208 4.1665 12.4997V37.4997C4.1665 39.7913 6.0415 41.6663 8.33317 41.6663H41.6665C43.9582 41.6663 45.8332 39.7913 45.8332 37.4997V12.4997ZM41.6665 12.4997L24.9998 22.9163L8.33317 12.4997H41.6665ZM41.6665 37.4997H8.33317V16.6663L24.9998 27.083L41.6665 16.6663V37.4997Z"
+                      fill="#036DEE"
+                    />
+                  </svg>
+                </div>
+                <div class="c-data">
+                  <p class="email-title">E- mail</p>
+                  <p class="email">codimite@gmail.com</p>
+                </div>
+              </div>
+              <div class="contact-details">
+                <div class="c-icon-wrap">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 50 50" fill="none">
+                    <path
+                      d="M41.5625 43.75C37.2222 43.75 32.934 42.8042 28.6979 40.9125C24.4618 39.0208 20.6076 36.3382 17.1354 32.8646C13.6632 29.391 10.9812 25.5368 9.08958 21.3021C7.19792 17.0674 6.25139 12.7792 6.25 8.4375C6.25 7.8125 6.45833 7.29167 6.875 6.875C7.29167 6.45833 7.8125 6.25 8.4375 6.25H16.875C17.3611 6.25 17.7951 6.41528 18.1771 6.74583C18.559 7.07639 18.7847 7.46667 18.8542 7.91667L20.2083 15.2083C20.2778 15.7639 20.2604 16.2326 20.1562 16.6146C20.0521 16.9965 19.8611 17.3264 19.5833 17.6042L14.5312 22.7083C15.2257 23.9931 16.05 25.234 17.0042 26.4312C17.9583 27.6285 19.009 28.7833 20.1562 29.8958C21.2326 30.9722 22.3611 31.9708 23.5417 32.8917C24.7222 33.8125 25.9722 34.6542 27.2917 35.4167L32.1875 30.5208C32.5 30.2083 32.9083 29.9743 33.4125 29.8187C33.9167 29.6632 34.4111 29.6194 34.8958 29.6875L42.0833 31.1458C42.5694 31.2847 42.9687 31.5368 43.2812 31.9021C43.5937 32.2674 43.75 32.675 43.75 33.125V41.5625C43.75 42.1875 43.5417 42.7083 43.125 43.125C42.7083 43.5417 42.1875 43.75 41.5625 43.75ZM12.5521 18.75L15.9896 15.3125L15.1042 10.4167H10.4688C10.6424 11.8403 10.8854 13.2465 11.1979 14.6354C11.5104 16.0243 11.9618 17.3958 12.5521 18.75ZM31.1979 37.3958C32.5521 37.9861 33.9326 38.4549 35.3396 38.8021C36.7465 39.1493 38.1611 39.375 39.5833 39.4792V34.8958L34.6875 33.9062L31.1979 37.3958Z"
+                      fill="#036DEE"
+                    />
+                  </svg>
+                </div>
+                <div class="c-data">
+                  <p class="email-title">Contact</p>
+                  <p class="email">+94-0112-754-203</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-12 col-xl-6">
+              <div class="form-section">
+                <div class="form-inner">
+                  <p class="form-title">Let’s <span>Connect</span></p>
+                  <div class="form-container">dsfsdfsf</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
     <section class="sec-type-1">
       <!-- Logo Bubbles Background -->
       <div class="logo-bubbles">

@@ -1772,3 +1772,287 @@ p {
   background: #fff;
   margin-bottom: 30px;
 }
+/* Modal Background */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1040;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0, 0, 0, 0.4);
+}
+
+.modal-content {
+  background-color: #fff;
+  margin: 2% auto;
+  padding: 20px;
+  border: 1px solid #888;
+  width: 80%;
+  border-radius: 30px;
+  max-height: 92vh;
+}
+
+.close-icon {
+  color: #aaa;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.close-icon:hover,
+.close-icon:focus {
+  color: black;
+  text-decoration: none;
+  cursor: pointer;
+}
+.modal .title {
+  color: #000;
+  font-size: 40px;
+  font-weight: 600;
+  margin-bottom: 0px;
+  padding-bottom: 20px;
+  line-height: 120%;
+}
+.modal .title span {
+  color: var(--primary-color) !important;
+}
+.modal .des {
+  color: #646464 !important;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 150%;
+  margin-bottom: 0px;
+  padding-bottom: 60px;
+}
+.modal .form-row {
+  border-radius: 30px;
+  display: flex;
+  flex-direction: column;
+  box-shadow:
+    0 4px 8px rgba(0, 0, 0, 0.1),
+    0 6px 20px rgba(0, 0, 0, 0.1);
+}
+.modal .close-icon {
+  padding: 20px 2px;
+}
+.modal .form-wrap {
+  padding: 10px 20px;
+  border-radius: 30px;
+  display: flex;
+  flex-direction: column;
+  overflow-y: scroll;
+  max-height: 100vh;
+}
+.modal .form-wrap::-webkit-scrollbar {
+  width: 5px;
+}
+
+.modal .form-wrap::-webkit-scrollbar-thumb {
+  background-color: var(--primary-color);
+  border-radius: 10px;
+}
+
+.modal .form-wrap::-webkit-scrollbar-track {
+  background: transparent;
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+
+.modal .form-wrap::-webkit-scrollbar-button {
+  display: none;
+}
+
+.modal .forminput {
+  width: 100% !important;
+  height: 48px !important;
+  padding: 15px 16px !important;
+  margin-top: 16px !important;
+  border-radius: 10px !important;
+  background: #fff !important;
+  border: 1px solid #c7c7c7 !important;
+}
+.modal .formdrown {
+  width: 100% !important;
+  height: 48px !important;
+  padding: 2px 16px !important;
+  border-radius: 12px !important;
+  background: #f9f9f9 !important;
+  border: none !important;
+  margin-top: 16px !important;
+}
+.modal .forminputtext {
+  width: 100% !important;
+  height: 200px !important;
+  padding: 15px 16px !important;
+  border-radius: 12px !important;
+  background: #f9f9f9 !important;
+  border: none !important;
+  margin-top: 16px !important;
+}
+.modal .input-data-wrap {
+  margin-bottom: 30px !important;
+}
+.modal .form-input-lable {
+  color: #212529 !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+}
+.modal .submit-with-svg {
+  display: flex;
+  padding: 14px 30px;
+  justify-content: center;
+  align-items: center;
+  border-radius: 39px;
+  background: var(--primary-color);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--tertiary-text-color) !important;
+  width: 231px;
+  height: 48px;
+  border: none;
+  background-color: #036dee;
+  color: #fff !important;
+}
+.modal .cancel {
+  display: flex;
+  padding: 14px 30px;
+  justify-content: center;
+  align-items: center;
+  border-radius: 39px;
+  font-size: 14px;
+  font-weight: 600;
+  width: 231px;
+  height: 48px;
+  border: 1px solid #a0a0a0;
+  background-color: transparent;
+  color: #818181 !important;
+}
+
+.modal .contact-details {
+  display: flex;
+  gap: 20px;
+  align-items: start;
+}
+.modal .form-inner {
+  border-radius: 10px;
+  border: 1px solid #036dee;
+  background: #fff;
+  box-shadow: 0 4px 80px 0 rgba(0, 0, 0, 0.05);
+  padding: 20px;
+  width: 100%;
+}
+.modal .form-title {
+  color: #000;
+  font-size: 24px;
+  font-weight: 500;
+}
+.modal .form-title span {
+  color: #036dee;
+}
+.modal .email-title {
+  color: #666;
+  font-size: 12px;
+  font-weight: 400;
+  margin-bottom: 0px;
+  padding-bottom: 1px;
+}
+.modal .email {
+  color: #000;
+  font-size: 20px;
+  font-weight: 400;
+}
+.modal .contact-details {
+  margin-bottom: 20px;
+}
+
+.modal .logo-wrap img {
+  width: 147px;
+  height: auto;
+  margin-bottom: 30px;
+}
+.wpcf7 input[type="file"] {
+  cursor: pointer;
+  display: flex;
+  height: 36px;
+  padding-left: 120px;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  border-radius: 12px;
+  font-size: 14px;
+}
+
+.modal .file-upload-wrap {
+  border-radius: 12px;
+  background: #f9f9f9;
+  display: flex;
+  width: 525px;
+  height: 261px;
+  padding: 15px 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 16px;
+}
+.modal .file-upload-wrap-inner {
+  display: flex;
+  width: 417px;
+  height: 204px;
+  padding: 0px 9px;
+  flex-direction: column;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 8px;
+  border: 1px dashed #c0c0ce;
+}
+.modal .file-upload-titile {
+  font-size: 16px;
+  font-weight: 500;
+  color: #212529;
+  margin-bottom: 10px;
+  text-align: center;
+}
+.modal .file-upload-format {
+  color: #b1b8c2;
+  font-size: 12px;
+  text-align: center;
+  font-weight: 500;
+  margin-bottom: 16px;
+}
+.form-section .cancel {
+  margin-bottom: 0px;
+}
+.form-section .cancel {
+  margin-bottom: 0px;
+}
+
+.wpcf7-form-control-wrap[data-name="your-date"] input.wpcf7-form-control.wpcf7-date {
+  border-radius: 12px;
+  background-color: #f9f9f9;
+  color: #212529;
+  display: flex;
+  width: 250px;
+  height: 48px;
+  padding: 15px 16px;
+  border: none;
+  font-size: 16px;
+  margin-top: 16px;
+  margin-bottom: 15px;
+}
+
+.walcf7-timepicker {
+  border-radius: 12px;
+  background-color: #f9f9f9;
+  color: #212529;
+  display: flex;
+  width: 250px;
+  height: 48px;
+  padding: 15px 16px;
+  border: none;
+  font-size: 16px;
+  margin-top: 16px;
+  margin-bottom: 15px;
+}

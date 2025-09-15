@@ -61,4 +61,45 @@
   .feature-cards .card {
     min-height: 260px;
   }
+  /* model */
+  .modal .forminput {
+    width: 475px !important;
+  }
+  .modal .forminputtext {
+    width: 475px !important;
+  }
+  .modal .formdrown {
+    width: 475px !important;
+  }
+  .modal .file-upload-wrap {
+    width: 475px !important;
+  }
+  .modal-content {
+    width: 80%;
+    border-radius: 30px;
+    max-height: 62vh;
+  }
+  /* model */
+  .modal .forminput {
+    width: 325px !important;
+  }
+  .modal .forminputtext {
+    width: 325px !important;
+  }
+  .modal .formdrown {
+    width: 325px !important;
+  }
+  .modal .file-upload-wrap {
+    width: 325px !important;
+  }
+  .modal .file-upload-wrap-inner {
+    width: 280px;
+  }
+  .modal-content {
+    margin: 20% auto;
+    padding: 10px;
+    width: 98%;
+    border-radius: 15px;
+    max-height: 82vh;
+  }
 }
