@@ -2056,3 +2056,56 @@ p {
   margin-top: 16px;
   margin-bottom: 15px;
 }
+.faq-search-wrapper {
+  position: relative;
+  max-width: 100%;
+  margin: 0 auto;
+  margin-bottom: 60px;
+}
+
+.faq-search-input {
+  width: 100%;
+  padding: 12px 20px 12px 20px;
+  border-radius: 30px;
+  border: 1px solid #dcdcdc;
+  background: #fcfcfc;
+  font-size: 16px;
+  outline: none;
+  padding-right: 60px;
+  transition: border-color 0.3s ease;
+}
+
+.faq-search-input:focus {
+  border-color: #005de9;
+  box-shadow: 0 0 0 2px rgba(0, 93, 233, 0.1);
+}
+
+.faq-search-input::placeholder {
+  color: #999;
+}
+
+.faq-search-btn {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #005de9;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.faq-search-btn:hover {
+  background: #0052d1;
+}
+
+.faq-search-btn svg {
+  width: 18px;
+  height: 17px;
+}

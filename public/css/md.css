@@ -102,4 +102,7 @@
     border-radius: 15px;
     max-height: 82vh;
   }
+  .faq-search-wrapper {
+    margin-bottom: 40px;
+  }
 }

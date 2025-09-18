@@ -56,6 +56,30 @@
     <link rel="stylesheet" href="./css/md.css" />
     <link rel="stylesheet" href="./css/sm.css" />
     <link rel="stylesheet" href="./css/xs.css" />
+
+    <style>
+      /* FAQ Search Bar Styles */
+
+      /* Responsive adjustments */
+      @media (max-width: 768px) {
+        .faq-search-input {
+          font-size: 14px;
+          padding: 10px 18px 10px 18px;
+          padding-right: 55px;
+        }
+
+        .faq-search-btn {
+          width: 32px;
+          height: 32px;
+          right: 6px;
+        }
+
+        .faq-search-btn svg {
+          width: 16px;
+          height: 15px;
+        }
+      }
+    </style>
   </head>
 
   <body>
@@ -128,6 +152,31 @@
         </div>
       </div>
     </section>
+    <!-- Search Bar -->
+    <div class="row justify-content-center mt-4">
+      <div class="col-lg-4 col-md-8 col-10">
+        <div class="faq-search-wrapper">
+          <input
+            type="text"
+            class="faq-search-input"
+            placeholder="Have a question? Search here..."
+            id="faqSearchInput"
+          />
+          <button class="faq-search-btn" type="button">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="17" viewBox="0 0 18 17" fill="none">
+              <path
+                d="M12.6449 12.1447C12.0568 12.7328 11.3586 13.1993 10.5902 13.5176C9.82185 13.8359 8.99829 13.9997 8.16659 13.9997C6.48688 13.9997 4.87597 13.3324 3.68824 12.1447C2.50051 10.957 1.83325 9.34605 1.83325 7.66634C1.83325 5.98664 2.50051 4.37573 3.68824 3.188C4.87597 2.00027 6.48688 1.33301 8.16659 1.33301C8.99829 1.33301 9.82185 1.49682 10.5902 1.8151C11.3586 2.13338 12.0568 2.59989 12.6449 3.188C13.233 3.7761 13.6995 4.47428 14.0178 5.24268C14.3361 6.01107 14.4999 6.83464 14.4999 7.66634C14.4999 8.49805 14.3361 9.32161 14.0178 10.09C13.6995 10.8584 13.233 11.5566 12.6449 12.1447ZM12.6449 12.1447L16.4999 15.9997"
+                stroke="white"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
     <section class="sec-type-5 faq-page">
       <div class="container">
         <div class="row justify-content-center">
@@ -140,6 +189,126 @@
             <button class="faq-categories" id="compatibilitydevices">Compatibility & Devices</button>
           </div>
         </div>
+
+        <script>
+          // FAQ Search Functionality
+          document.addEventListener("DOMContentLoaded", function () {
+            const searchInput = document.getElementById("faqSearchInput");
+            const faqSections = document.querySelectorAll(".faq-section");
+            const faqItems = document.querySelectorAll(".faq-item");
+            const categoryButtons = document.querySelectorAll(".faq-categories");
+
+            let originalDisplay = new Map();
+
+            // Store original display states
+            faqSections.forEach((section) => {
+              originalDisplay.set(section.id, section.style.display || "flex");
+            });
+
+            function performSearch(searchTerm) {
+              const term = searchTerm.toLowerCase().trim();
+
+              if (term === "") {
+                // Reset to original state when search is empty
+                resetToOriginalState();
+                return;
+              }
+
+              let hasResults = false;
+
+              // Hide all sections first
+              faqSections.forEach((section) => {
+                section.style.display = "none";
+              });
+
+              // Search through all FAQ items
+              faqItems.forEach((item) => {
+                const question = item.querySelector(".faq-question-text");
+                const answer = item.querySelector(".faq-answer p");
+
+                if (question && answer) {
+                  const questionText = question.textContent.toLowerCase();
+                  const answerText = answer.textContent.toLowerCase();
+
+                  // Check if search term matches question or answer
+                  if (questionText.includes(term) || answerText.includes(term)) {
+                    // Show the parent section
+                    const parentSection = item.closest(".faq-section");
+                    if (parentSection) {
+                      parentSection.style.display = "flex";
+                      hasResults = true;
+                    }
+                    // Show the item
+                    item.style.display = "block";
+                  } else {
+                    // Hide the item
+                    item.style.display = "none";
+                  }
+                } else {
+                  item.style.display = "none";
+                }
+              });
+
+              // Remove active state from category buttons during search
+              categoryButtons.forEach((btn) => {
+                btn.classList.remove("active");
+              });
+
+              // If no results found, show a message (optional)
+              if (!hasResults) {
+                console.log("No FAQ items found for: " + term);
+              }
+            }
+
+            function resetToOriginalState() {
+              // Reset all FAQ items to visible
+              faqItems.forEach((item) => {
+                item.style.display = "block";
+              });
+
+              // Reset sections to original display state
+              faqSections.forEach((section) => {
+                if (section.id === "getstart-section") {
+                  section.style.display = "flex";
+                } else {
+                  section.style.display = "none";
+                }
+              });
+
+              // Reset category buttons
+              categoryButtons.forEach((btn) => {
+                btn.classList.remove("active");
+              });
+              document.getElementById("getstart").classList.add("active");
+            }
+
+            // Add event listener for search input
+            if (searchInput) {
+              searchInput.addEventListener("input", function () {
+                performSearch(this.value);
+              });
+
+              // Also trigger search on Enter key
+              searchInput.addEventListener("keypress", function (e) {
+                if (e.key === "Enter") {
+                  e.preventDefault();
+                  performSearch(this.value);
+                }
+              });
+            }
+
+            // Add click handler for search button
+            const searchBtn = document.querySelector(".faq-search-btn");
+            if (searchBtn) {
+              searchBtn.addEventListener("click", function () {
+                if (searchInput) {
+                  performSearch(searchInput.value);
+                }
+              });
+            }
+          });
+        </script>
+
         <div class="row justify-content-center">
           <div class="col-12 text-center">
             <div class="row justify-content-center faq-section" id="getstart-section">
@@ -219,69 +388,65 @@
                 <div class="faq-accordion">
                   <!-- FAQ Item 1 -->
                   <div class="faq-item" aria-expanded="false">
-                    <div class="faq-question" data-target="#faq1">
+                    <div class="faq-question" data-target="#ff-faq1">
                       <h4 class="faq-question-text">What is Virtualized Connect?</h4>
                       <div class="faq-toggle">
                         <i class="bi bi-plus"></i>
                       </div>
                     </div>
-                    <div class="faq-answer collapse" id="faq1">
+                    <div class="faq-answer collapse" id="ff-faq1">
                       <p>
-                        Virtualized Connect is a secure remote desktop solution that enables seamless access from
-                        Chromebooks to Windows servers and desktops. It provides direct RDP connections without
-                        requiring VPNs, offering features like multi-monitor support, USB redirection, and file sharing
-                        capabilities.
+                        Virtualized Connect is a high-performance remote desktop solution built for Chromebooks and
+                        ChromeOS, designed to deliver smooth, secure, and reliable access to Windows-based applications
+                        and desktops.
                       </p>
                     </div>
                   </div>
 
                   <!-- FAQ Item 2 -->
                   <div class="faq-item" aria-expanded="false">
-                    <div class="faq-question" data-target="#faq2">
-                      <h4 class="faq-question-text">How does multi-monitor support work?</h4>
+                    <div class="faq-question" data-target="#ff-faq2">
+                      <h4 class="faq-question-text">Does Virtualized Connect support multi-monitor setups?</h4>
                       <div class="faq-toggle">
                         <i class="bi bi-plus"></i>
                       </div>
                     </div>
-                    <div class="faq-answer collapse" id="faq2">
+                    <div class="faq-answer collapse" id="ff-faq2">
                       <p>
-                        Our multi-monitor support allows you to extend your Windows desktop across multiple screens
-                        connected to your Chromebook. This enables enhanced productivity through better workspace
-                        organization and seamless window management across all connected displays.
+                        Yes. You can connect and extend sessions across multiple monitors, allowing a seamless
+                        desktop-like experience for productivity and enterprise use.
                       </p>
                     </div>
                   </div>
 
                   <!-- FAQ Item 3 -->
                   <div class="faq-item" aria-expanded="false">
-                    <div class="faq-question" data-target="#faq3">
-                      <h4 class="faq-question-text">Is my data secure during remote sessions?</h4>
+                    <div class="faq-question" data-target="#ff-faq3">
+                      <h4 class="faq-question-text">Can I use Virtualized Connect for video and audio streaming?</h4>
                       <div class="faq-toggle">
                         <i class="bi bi-plus"></i>
                       </div>
                     </div>
-                    <div class="faq-answer collapse" id="faq3">
+                    <div class="faq-answer collapse" id="ff-faq3">
                       <p>
-                        Yes, Virtualized Connect employs enterprise-grade security protocols including end-to-end
-                        encryption, secure authentication, and compliance with industry standards. All data transmitted
-                        during remote sessions is fully protected and encrypted.
+                        Absolutely. Virtualized Connect supports video and audio redirection to ensure smooth
+                        conferencing, multimedia, and call center workflows.
                       </p>
                     </div>
                   </div>
 
                   <!-- FAQ Item 4 -->
                   <div class="faq-item" aria-expanded="false">
-                    <div class="faq-question" data-target="#faq4">
-                      <h4 class="faq-question-text">What devices and peripherals can I connect?</h4>
+                    <div class="faq-question" data-target="#ff-faq4">
+                      <h4 class="faq-question-text">Does it support clipboard sharing?</h4>
                       <div class="faq-toggle">
                         <i class="bi bi-plus"></i>
                       </div>
                     </div>
-                    <div class="faq-answer collapse" id="faq4">
+                    <div class="faq-answer collapse" id="ff-faq4">
                       <p>
-                        Virtualized Connect supports USB redirection for various peripherals including printers,
-                        external drives, cameras, and other USB devices. You can also seamlessly transfer files between
-                        your local Chromebook and the remote Windows environment.
+                        Yes, text-based copy and paste between your Chromebook and the remote desktop is supported. File
+                        and image clipboard sharing are on our roadmap.
                       </p>
                     </div>
                   </div>
@@ -293,69 +458,50 @@
                 <div class="faq-accordion">
                   <!-- FAQ Item 1 -->
                   <div class="faq-item" aria-expanded="false">
-                    <div class="faq-question" data-target="#faq1">
-                      <h4 class="faq-question-text">What is Virtualized Connect?</h4>
+                    <div class="faq-question" data-target="#gi-faq1">
+                      <h4 class="faq-question-text">Why do I need Virtualized Connect?</h4>
                       <div class="faq-toggle">
                         <i class="bi bi-plus"></i>
                       </div>
                     </div>
-                    <div class="faq-answer collapse" id="faq1">
+                    <div class="faq-answer collapse" id="gi-faq1">
                       <p>
-                        Virtualized Connect is a secure remote desktop solution that enables seamless access from
-                        Chromebooks to Windows servers and desktops. It provides direct RDP connections without
-                        requiring VPNs, offering features like multi-monitor support, USB redirection, and file sharing
-                        capabilities.
+                        Virtualized Connect is designed for enterprises that rely on Windows-based applications stored
+                        on Windows Servers but want to shift to Chromebooks. Since Chromebooks don't have a native RDP
+                        solution to connect to Windows Servers, Virtualized Connect bridges that gap with a secure,
+                        reliable, and ChromeOS-compatible solution.
                       </p>
                     </div>
                   </div>
 
                   <!-- FAQ Item 2 -->
                   <div class="faq-item" aria-expanded="false">
-                    <div class="faq-question" data-target="#faq2">
-                      <h4 class="faq-question-text">How does multi-monitor support work?</h4>
+                    <div class="faq-question" data-target="#gi-faq2">
+                      <h4 class="faq-question-text">Who benefits the most from Virtualized Connect?</h4>
                       <div class="faq-toggle">
                         <i class="bi bi-plus"></i>
                       </div>
                     </div>
-                    <div class="faq-answer collapse" id="faq2">
+                    <div class="faq-answer collapse" id="gi-faq2">
                       <p>
-                        Our multi-monitor support allows you to extend your Windows desktop across multiple screens
-                        connected to your Chromebook. This enables enhanced productivity through better workspace
-                        organization and seamless window management across all connected displays.
+                        Organizations such as fast food chains, retail chains, and schools etc….that want to reduce
+                        costs and improve manageability with Chromebooks, while still depending on Windows-based apps.
                       </p>
                     </div>
                   </div>
 
                   <!-- FAQ Item 3 -->
                   <div class="faq-item" aria-expanded="false">
-                    <div class="faq-question" data-target="#faq3">
-                      <h4 class="faq-question-text">Is my data secure during remote sessions?</h4>
+                    <div class="faq-question" data-target="#gi-faq3">
+                      <h4 class="faq-question-text">Is it difficult to set up?</h4>
                       <div class="faq-toggle">
                         <i class="bi bi-plus"></i>
                       </div>
                     </div>
-                    <div class="faq-answer collapse" id="faq3">
+                    <div class="faq-answer collapse" id="gi-faq3">
                       <p>
-                        Yes, Virtualized Connect employs enterprise-grade security protocols including end-to-end
-                        encryption, secure authentication, and compliance with industry standards. All data transmitted
-                        during remote sessions is fully protected and encrypted.
-                      </p>
-                    </div>
-                  </div>
-
-                  <!-- FAQ Item 4 -->
-                  <div class="faq-item" aria-expanded="false">
-                    <div class="faq-question" data-target="#faq4">
-                      <h4 class="faq-question-text">What devices and peripherals can I connect?</h4>
-                      <div class="faq-toggle">
-                        <i class="bi bi-plus"></i>
-                      </div>
-                    </div>
-                    <div class="faq-answer collapse" id="faq4">
-                      <p>
-                        Virtualized Connect supports USB redirection for various peripherals including printers,
-                        external drives, cameras, and other USB devices. You can also seamlessly transfer files between
-                        your local Chromebook and the remote Windows environment.
+                        No. Virtualized Connect is installed easily through the Google Admin Console, and users can
+                        connect with just a few clicks.
                       </p>
                     </div>
                   </div>
@@ -367,51 +513,48 @@
                 <div class="faq-accordion">
                   <!-- FAQ Item 1 -->
                   <div class="faq-item" aria-expanded="false">
-                    <div class="faq-question" data-target="#security1">
-                      <h4 class="faq-question-text">How secure is my data with Virtualized Connect?</h4>
+                    <div class="faq-question" data-target="#sp-faq1">
+                      <h4 class="faq-question-text">Is my data secure during sessions?</h4>
                       <div class="faq-toggle">
                         <i class="bi bi-plus"></i>
                       </div>
                     </div>
-                    <div class="faq-answer collapse" id="security1">
+                    <div class="faq-answer collapse" id="sp-faq1">
                       <p>
-                        Virtualized Connect employs enterprise-grade security protocols including end-to-end encryption,
-                        secure authentication, and compliance with industry standards. All data transmitted during
-                        remote sessions is fully protected and encrypted using advanced security measures.
+                        Yes. All data transmissions are encrypted using industry-standard security protocols to ensure
+                        your sessions remain private and protected.
                       </p>
                     </div>
                   </div>
 
                   <!-- FAQ Item 2 -->
                   <div class="faq-item" aria-expanded="false">
-                    <div class="faq-question" data-target="#security2">
-                      <h4 class="faq-question-text">What compliance standards does Virtualized Connect meet?</h4>
+                    <div class="faq-question" data-target="#sp-faq2">
+                      <h4 class="faq-question-text">Do you collect personal information?</h4>
                       <div class="faq-toggle">
                         <i class="bi bi-plus"></i>
                       </div>
                     </div>
-                    <div class="faq-answer collapse" id="security2">
+                    <div class="faq-answer collapse" id="sp-faq2">
                       <p>
-                        Virtualized Connect meets various industry compliance standards including SOC 2, GDPR, and other
-                        enterprise security requirements. We maintain strict data protection protocols and regular
-                        security audits to ensure your information remains secure.
+                        We only collect your Name and Email for the sole purpose of verifying that you have a valid
+                        license.
                       </p>
                     </div>
                   </div>
 
                   <!-- FAQ Item 3 -->
                   <div class="faq-item" aria-expanded="false">
-                    <div class="faq-question" data-target="#security3">
-                      <h4 class="faq-question-text">How is user authentication handled?</h4>
+                    <div class="faq-question" data-target="#sp-faq3">
+                      <h4 class="faq-question-text">Where is my data stored?</h4>
                       <div class="faq-toggle">
                         <i class="bi bi-plus"></i>
                       </div>
                     </div>
-                    <div class="faq-answer collapse" id="security3">
+                    <div class="faq-answer collapse" id="sp-faq3">
                       <p>
-                        User authentication is handled through secure, encrypted protocols with support for multi-factor
-                        authentication (MFA). We support various authentication methods including smart cards, biometric
-                        authentication, and enterprise single sign-on (SSO) solutions.
+                        We do not store your session data. Licensing details are securely managed in compliance with
+                        data protection regulations.
                       </p>
                     </div>
                   </div>
@@ -423,69 +566,45 @@
                 <div class="faq-accordion">
                   <!-- FAQ Item 1 -->
                   <div class="faq-item" aria-expanded="false">
-                    <div class="faq-question" data-target="#faq1">
-                      <h4 class="faq-question-text">What is Virtualized Connect?</h4>
+                    <div class="faq-question" data-target="#ba-faq1">
+                      <h4 class="faq-question-text">How do I obtain a license?</h4>
                       <div class="faq-toggle">
                         <i class="bi bi-plus"></i>
                       </div>
                     </div>
-                    <div class="faq-answer collapse" id="faq1">
+                    <div class="faq-answer collapse" id="ba-faq1">
                       <p>
-                        Virtualized Connect is a secure remote desktop solution that enables seamless access from
-                        Chromebooks to Windows servers and desktops. It provides direct RDP connections without
-                        requiring VPNs, offering features like multi-monitor support, USB redirection, and file sharing
-                        capabilities.
+                        Licenses are available through our sales team. Once purchased, you will receive credentials to
+                        activate your license.
                       </p>
                     </div>
                   </div>
 
                   <!-- FAQ Item 2 -->
                   <div class="faq-item" aria-expanded="false">
-                    <div class="faq-question" data-target="#faq2">
-                      <h4 class="faq-question-text">How does multi-monitor support work?</h4>
+                    <div class="faq-question" data-target="#ba-faq2">
+                      <h4 class="faq-question-text">What payment methods do you support?</h4>
                       <div class="faq-toggle">
                         <i class="bi bi-plus"></i>
                       </div>
                     </div>
-                    <div class="faq-answer collapse" id="faq2">
-                      <p>
-                        Our multi-monitor support allows you to extend your Windows desktop across multiple screens
-                        connected to your Chromebook. This enables enhanced productivity through better workspace
-                        organization and seamless window management across all connected displays.
-                      </p>
+                    <div class="faq-answer collapse" id="ba-faq2">
+                      <p>We currently support credit card payments and enterprise invoicing for bulk licenses.</p>
                     </div>
                   </div>
 
                   <!-- FAQ Item 3 -->
                   <div class="faq-item" aria-expanded="false">
-                    <div class="faq-question" data-target="#faq3">
-                      <h4 class="faq-question-text">Is my data secure during remote sessions?</h4>
+                    <div class="faq-question" data-target="#ba-faq3">
+                      <h4 class="faq-question-text">Do you offer refunds?</h4>
                       <div class="faq-toggle">
                         <i class="bi bi-plus"></i>
                       </div>
                     </div>
-                    <div class="faq-answer collapse" id="faq3">
+                    <div class="faq-answer collapse" id="ba-faq3">
                       <p>
-                        Yes, Virtualized Connect employs enterprise-grade security protocols including end-to-end
-                        encryption, secure authentication, and compliance with industry standards. All data transmitted
-                        during remote sessions is fully protected and encrypted.
-                      </p>
-                    </div>
-                  </div>
-
-                  <!-- FAQ Item 4 -->
-                  <div class="faq-item" aria-expanded="false">
-                    <div class="faq-question" data-target="#faq4">
-                      <h4 class="faq-question-text">What devices and peripherals can I connect?</h4>
-                      <div class="faq-toggle">
-                        <i class="bi bi-plus"></i>
-                      </div>
-                    </div>
-                    <div class="faq-answer collapse" id="faq4">
-                      <p>
-                        Virtualized Connect supports USB redirection for various peripherals including printers,
-                        external drives, cameras, and other USB devices. You can also seamlessly transfer files between
-                        your local Chromebook and the remote Windows environment.
+                        Refunds may be provided in accordance with our Terms of Use. Please contact
+                        virtualizedconnect-support@codimite.com for assistance.
                       </p>
                     </div>
                   </div>
@@ -497,69 +616,42 @@
                 <div class="faq-accordion">
                   <!-- FAQ Item 1 -->
                   <div class="faq-item" aria-expanded="false">
-                    <div class="faq-question" data-target="#faq1">
-                      <h4 class="faq-question-text">What is Virtualized Connect?</h4>
+                    <div class="faq-question" data-target="#cd-faq1">
+                      <h4 class="faq-question-text">What devices are supported?</h4>
                       <div class="faq-toggle">
                         <i class="bi bi-plus"></i>
                       </div>
                     </div>
-                    <div class="faq-answer collapse" id="faq1">
-                      <p>
-                        Virtualized Connect is a secure remote desktop solution that enables seamless access from
-                        Chromebooks to Windows servers and desktops. It provides direct RDP connections without
-                        requiring VPNs, offering features like multi-monitor support, USB redirection, and file sharing
-                        capabilities.
-                      </p>
+                    <div class="faq-answer collapse" id="cd-faq1">
+                      <p>Virtualized Connect is optimized for ChromeOS and ChromeOS Flex devices.</p>
                     </div>
                   </div>
 
                   <!-- FAQ Item 2 -->
                   <div class="faq-item" aria-expanded="false">
-                    <div class="faq-question" data-target="#faq2">
-                      <h4 class="faq-question-text">How does multi-monitor support work?</h4>
+                    <div class="faq-question" data-target="#cd-faq2">
+                      <h4 class="faq-question-text">Can I use it on Windows or macOS devices?</h4>
                       <div class="faq-toggle">
                         <i class="bi bi-plus"></i>
                       </div>
                     </div>
-                    <div class="faq-answer collapse" id="faq2">
-                      <p>
-                        Our multi-monitor support allows you to extend your Windows desktop across multiple screens
-                        connected to your Chromebook. This enables enhanced productivity through better workspace
-                        organization and seamless window management across all connected displays.
-                      </p>
+                    <div class="faq-answer collapse" id="cd-faq2">
+                      <p>At this time, the solution is designed specifically for ChromeOS.</p>
                     </div>
                   </div>
 
                   <!-- FAQ Item 3 -->
                   <div class="faq-item" aria-expanded="false">
-                    <div class="faq-question" data-target="#faq3">
-                      <h4 class="faq-question-text">Is my data secure during remote sessions?</h4>
+                    <div class="faq-question" data-target="#cd-faq3">
+                      <h4 class="faq-question-text">Do I need an internet connection?</h4>
                       <div class="faq-toggle">
                         <i class="bi bi-plus"></i>
                       </div>
                     </div>
-                    <div class="faq-answer collapse" id="faq3">
+                    <div class="faq-answer collapse" id="cd-faq3">
                       <p>
-                        Yes, Virtualized Connect employs enterprise-grade security protocols including end-to-end
-                        encryption, secure authentication, and compliance with industry standards. All data transmitted
-                        during remote sessions is fully protected and encrypted.
-                      </p>
-                    </div>
-                  </div>
-
-                  <!-- FAQ Item 4 -->
-                  <div class="faq-item" aria-expanded="false">
-                    <div class="faq-question" data-target="#faq4">
-                      <h4 class="faq-question-text">What devices and peripherals can I connect?</h4>
-                      <div class="faq-toggle">
-                        <i class="bi bi-plus"></i>
-                      </div>
-                    </div>
-                    <div class="faq-answer collapse" id="faq4">
-                      <p>
-                        Virtualized Connect supports USB redirection for various peripherals including printers,
-                        external drives, cameras, and other USB devices. You can also seamlessly transfer files between
-                        your local Chromebook and the remote Windows environment.
+                        Yes, Virtualized Connect requires a stable internet connection for remote desktop access.
+                        Performance depends on your network speed and reliability.
                       </p>
                     </div>
                   </div>
