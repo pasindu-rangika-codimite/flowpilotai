@@ -382,7 +382,7 @@ html {
 .hero-stat-divider {
   width: 1px;
   height: 56px;
-  background: #9d86f4;
+  background: #2aabee;
   flex-shrink: 0;
 }
 
@@ -1666,7 +1666,7 @@ html {
   display: flex;
   flex-direction: column;
   gap: 20px;
-  max-width: 525px;
+  flex: 1;
 }
 
 .footer-logo {
@@ -1696,7 +1696,9 @@ html {
   display: flex;
   flex-direction: column;
   gap: 16px;
-  min-width: 378px;
+  align-items: flex-start;
+  width: 260px;
+  flex-shrink: 0;
 }
 
 .footer-pages-label {
@@ -1709,7 +1711,9 @@ html {
 
 .footer-nav {
   display: flex;
-  gap: 12px;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
 }
 
 .footer-nav-link {
@@ -1719,7 +1723,6 @@ html {
   line-height: 1.5;
   color: #e7e7e7;
   text-decoration: none;
-  padding: 8px 0;
   transition: color 0.2s ease;
 }
 
@@ -1757,6 +1760,8 @@ html {
 .footer-legal {
   display: flex;
   gap: 24px;
+  width: 260px;
+  flex-shrink: 0;
 }
 
 .footer-legal-link {
