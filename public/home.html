@@ -3,14 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title>FlowPilot AI - Build enterprise-grade n8n workflows with AI</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap"
       rel="stylesheet"
     />
     <link
@@ -59,1040 +59,1188 @@
   </head>
 
   <body>
+    <!-- Navigation -->
     <header>
-      <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+      <nav class="navbar-main">
         <div class="container-fluid">
-          <a class="navbar-brand d-flex gap-3 align-items-center" href="#">
-            <img src="../wp-content/uploads/logo.png" alt="virtualized logo" />
-          </a>
+          <a class="navbar-brand-text" href="#">FlowPilot AI</a>
+
           <button
-            class="navbar-toggler"
+            class="navbar-toggler d-lg-none"
             type="button"
             data-bs-toggle="collapse"
-            data-bs-target="#navbarSupportedContent"
-            aria-controls="navbarSupportedContent"
+            data-bs-target="#navbarMainContent"
+            aria-controls="navbarMainContent"
             aria-expanded="false"
             aria-label="Toggle navigation"
           >
             <span class="navbar-toggler-icon"></span>
           </button>
-          <div class="collapse navbar-collapse" id="navbarSupportedContent">
-            <ul class="navbar-nav mx-auto">
-              <li class="nav-item active">
-                <a class="nav-link" href="#home">Home</a>
+
+          <div class="collapse navbar-collapse d-lg-flex" id="navbarMainContent">
+            <ul class="navbar-nav-center">
+              <li class="nav-item">
+                <a class="nav-link" href="#features">Features</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#how-it-works">How it Works</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#workflow-pipeline">Workflow</a>
               </li>
               <li class="nav-item">
                 <a class="nav-link" href="#pricing">Pricing</a>
               </li>
               <li class="nav-item">
-                <a class="nav-link" href="#features">Features</a>
-              </li>
-              <li class="nav-item">
                 <a class="nav-link" href="#faq">FAQ</a>
               </li>
-              <li class="nav-item">
-                <a class="nav-link" href="#blogs">Blogs</a>
-              </li>
             </ul>
-            <div class="nav-search-wrap d-flex align-items-center">
-              <div class="search-container">
-                <input type="text" class="search-input" placeholder="Search here..." />
-                <button class="search-btn">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="17" viewBox="0 0 18 17" fill="none">
-                    <path
-                      d="M12.6525 12.145C12.0644 12.7331 11.3662 13.1996 10.5978 13.5179C9.82942 13.8362 9.00586 14 8.17415 14C6.49445 14 4.88354 13.3327 3.69581 12.145C2.50808 10.9573 1.84082 9.34637 1.84082 7.66666C1.84082 5.98696 2.50808 4.37605 3.69581 3.18832C4.88354 2.00059 6.49445 1.33333 8.17415 1.33333C9.00586 1.33333 9.82942 1.49714 10.5978 1.81542C11.3662 2.1337 12.0644 2.60021 12.6525 3.18832C13.2406 3.77642 13.7071 4.4746 14.0254 5.243C14.3437 6.0114 14.5075 6.83496 14.5075 7.66666C14.5075 8.49837 14.3437 9.32193 14.0254 10.0903C13.7071 10.8587 13.2406 11.5569 12.6525 12.145ZM12.6525 12.145L16.5075 16"
-                      stroke="white"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                  </svg>
-                </button>
-              </div>
-              <a href="#" id="openModal" class="request-demo-btn" onclick="openModal(event)">Try Virtualized Connect</a>
-            </div>
+            <a
+              href="javascript:void(0)"
+              class="btn-join-waitlist btn-join-waitlist-mobile d-lg-none"
+              onclick="openSubscribeModal()"
+            >
+              Start for free
+              <i class="bi bi-arrow-right"></i>
+            </a>
           </div>
+
+          <a href="javascript:void(0)" class="btn-join-waitlist d-none d-lg-inline-flex" onclick="openSubscribeModal()">
+            Start for free
+            <i class="bi bi-arrow-right"></i>
+          </a>
         </div>
       </nav>
     </header>
-    <!-- request modal script	   -->
-    <script>
-      function openModal(event) {
-        event.preventDefault();
-        document.getElementById("demoModal").style.display = "block";
-        document.getElementById("demoModal").style.overflow = "hidden";
-        document.getElementById("body").style.overflow = "hidden";
-      }
 
-      function closeModal() {
-        document.getElementById("demoModal").style.display = "none";
-        document.getElementById("demoModal").style.overflow = "auto";
-        document.getElementById("body").style.overflow = "auto";
-      }
-      window.onclick = function (event) {
-        if (event.target == document.getElementById("demoModal")) {
-          closeModal();
-        }
-      };
-    </script>
-    <div id="demoModal" class="modal">
-      <div class="modal-content">
-        <span class="close-icon" onclick="closeModal()">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-            <path
-              d="M18.3 5.71001C18.2075 5.61731 18.0976 5.54376 17.9766 5.49358C17.8556 5.4434 17.726 5.41757 17.595 5.41757C17.464 5.41757 17.3343 5.4434 17.2134 5.49358C17.0924 5.54376 16.9825 5.61731 16.89 5.71001L12 10.59L7.11 5.70001C7.01741 5.60743 6.9075 5.53399 6.78654 5.48388C6.66557 5.43378 6.53593 5.40799 6.405 5.40799C6.27406 5.40799 6.14442 5.43378 6.02345 5.48388C5.90249 5.53399 5.79258 5.60743 5.69999 5.70001C5.60741 5.79259 5.53397 5.9025 5.48387 6.02347C5.43376 6.14443 5.40797 6.27408 5.40797 6.40501C5.40797 6.53594 5.43376 6.66559 5.48387 6.78655C5.53397 6.90752 5.60741 7.01743 5.69999 7.11001L10.59 12L5.69999 16.89C5.60741 16.9826 5.53397 17.0925 5.48387 17.2135C5.43376 17.3344 5.40797 17.4641 5.40797 17.595C5.40797 17.7259 5.43376 17.8556 5.48387 17.9766C5.53397 18.0975 5.60741 18.2074 5.69999 18.3C5.79258 18.3926 5.90249 18.466 6.02345 18.5161C6.14442 18.5662 6.27406 18.592 6.405 18.592C6.53593 18.592 6.66557 18.5662 6.78654 18.5161C6.9075 18.466 7.01741 18.3926 7.11 18.3L12 13.41L16.89 18.3C16.9826 18.3926 17.0925 18.466 17.2135 18.5161C17.3344 18.5662 17.4641 18.592 17.595 18.592C17.7259 18.592 17.8556 18.5662 17.9765 18.5161C18.0975 18.466 18.2074 18.3926 18.3 18.3C18.3926 18.2074 18.466 18.0975 18.5161 17.9766C18.5662 17.8556 18.592 17.7259 18.592 17.595C18.592 17.4641 18.5662 17.3344 18.5161 17.2135C18.466 17.0925 18.3926 16.9826 18.3 16.89L13.41 12L18.3 7.11001C18.68 6.73001 18.68 6.09001 18.3 5.71001Z"
-              fill="#A0A0A0"
-            />
-          </svg>
-        </span>
-        <div class="form-wrap">
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+      <!-- Background Gradient -->
+      <div class="hero-bg-gradient"></div>
+
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-12">
+            <div class="hero-content-wrapper">
+              <div class="hero-content">
+                <!-- Hero Text -->
+                <div class="hero-text-container" data-aos="fade-up" data-aos-duration="1000">
+                  <h1 class="hero-title">
+                    Build enterprise-grade n8n workflows with AI <span class="highlight-text">instantly</span>
+                  </h1>
+                  <p class="hero-description">
+                    Plan, build, deploy, and govern workflows in minutes using AI agents powered by Google APIs. No
+                    JSON. No trial-and-error. Just production-ready automation.
+                  </p>
+                </div>
+
+                <!-- Stats Row -->
+                <div class="hero-stats-row" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+                  <div class="hero-stat-item">
+                    <h3 class="hero-stat-number">20,000+</h3>
+                    <p class="hero-stat-label">workflows generated</p>
+                  </div>
+                  <div class="hero-stat-divider"></div>
+                  <div class="hero-stat-item">
+                    <h3 class="hero-stat-number">15,000+</h3>
+                    <p class="hero-stat-label">hours saved</p>
+                  </div>
+                  <div class="hero-stat-divider"></div>
+                  <div class="hero-stat-item">
+                    <h3 class="hero-stat-number">99.9%</h3>
+                    <p class="hero-stat-label">deployment success rate</p>
+                  </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="hero-actions" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="400">
+                  <a href="javascript:void(0)" class="btn-primary-hero" onclick="openSubscribeModal()">
+                    Start for free
+                    <i class="bi bi-arrow-right"></i>
+                  </a>
+                  <a href="#demo" class="btn-secondary-hero"> Book a demo </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Value Proposition -->
+    <section id="features" class="section-value-proposition">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-12">
+            <!-- Section Header -->
+            <div class="section-header" data-aos="fade-up" data-aos-duration="800">
+              <div class="badge-group-dark">
+                <span>VALUE PROPOSITION</span>
+              </div>
+              <h2 class="section-title">
+                Everything you need to automate<br /><span class="highlight-text">done better</span>
+              </h2>
+              <p class="section-description">
+                FlowPilot AI goes beyond workflow generation. It understands requirements, builds intelligently,
+                validates continuously, and fixes issues automatically.
+              </p>
+            </div>
+
+            <!-- Feature Cards Row -->
+            <div class="feature-cards-row" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+              <div class="row g-4">
+                <!-- Card 1: Requirement Intelligence -->
+                <div class="col-lg-4 col-md-6">
+                  <div class="feature-card">
+                    <div class="feature-card-content">
+                      <h3 class="feature-card-title">Requirement Intelligence</h3>
+                      <p class="feature-card-description">
+                        Turn requirements into
+                        <span class="text-underline">clear, illustrated<br />workflows</span> automatically.
+                      </p>
+                      <ul class="feature-list">
+                        <li class="feature-list-item">
+                          <i class="bi bi-check-circle-fill"></i>
+                          <span>Visual requirement-to-workflow<br />mapping</span>
+                        </li>
+                        <li class="feature-list-item">
+                          <i class="bi bi-check-circle-fill"></i>
+                          <span>No separate planning phase</span>
+                        </li>
+                        <li class="feature-list-item">
+                          <i class="bi bi-check-circle-fill"></i>
+                          <span>Built-in best practices</span>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Card 2: AI Workflow Builder -->
+                <div class="col-lg-4 col-md-6">
+                  <div class="feature-card">
+                    <div class="feature-card-content">
+                      <h3 class="feature-card-title">AI Workflow Builder</h3>
+                      <p class="feature-card-description">
+                        Generate and deploy workflows directly into<br />your
+                        <span class="text-underline">n8n instance</span>.
+                      </p>
+                      <ul class="feature-list">
+                        <li class="feature-list-item">
+                          <i class="bi bi-check-circle-fill"></i>
+                          <span>Auto-build on request</span>
+                        </li>
+                        <li class="feature-list-item">
+                          <i class="bi bi-check-circle-fill"></i>
+                          <span>Zero manual exports</span>
+                        </li>
+                        <li class="feature-list-item">
+                          <i class="bi bi-check-circle-fill"></i>
+                          <span>Supports <strong>custom nodes</strong></span>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Card 3: Governor & Evaluation Agent -->
+                <div class="col-lg-4 col-md-6">
+                  <div class="feature-card">
+                    <div class="feature-card-content">
+                      <h3 class="feature-card-title">Governor & Evaluation Agent</h3>
+                      <p class="feature-card-description">Enterprise-grade validation and self-healing.</p>
+                      <ul class="feature-list">
+                        <li class="feature-list-item">
+                          <i class="bi bi-check-circle-fill"></i>
+                          <span>Readiness scoring</span>
+                        </li>
+                        <li class="feature-list-item">
+                          <i class="bi bi-check-circle-fill"></i>
+                          <span>Auto-fix failed workflows</span>
+                        </li>
+                        <li class="feature-list-item">
+                          <i class="bi bi-check-circle-fill"></i>
+                          <span>Continuous monitoring</span>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: How It Works (Steps) -->
+    <section id="how-it-works" class="section-how-it-works">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-12">
+            <!-- Section Header -->
+            <div class="section-header-light" data-aos="fade-up" data-aos-duration="800">
+              <div class="badge-group-light">
+                <span>VALUE PROPOSITION</span>
+              </div>
+              <h2 class="section-title-light">
+                From idea to running automation<br /><span class="highlight-text-cyan">in minutes</span>
+              </h2>
+            </div>
+
+            <!-- Steps Cards Row -->
+            <div class="steps-cards-row" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+              <div class="row g-3">
+                <!-- Step 1: PLAN -->
+                <div class="col-lg-4 col-md-6">
+                  <div class="step-card">
+                    <div class="step-card-content">
+                      <h3 class="step-number"><span class="step-highlight">STEP 01</span> - PLAN</h3>
+                      <div class="step-details">
+                        <h4 class="step-agent-title">Requirement Gathering Agent</h4>
+                        <p class="step-description">Describe what you want. We handle the rest.</p>
+                        <ul class="step-list">
+                          <li class="step-list-item">
+                            <i class="bi bi-check-circle-fill"></i>
+                            <span>Converts raw requirements into<br />illustrated workflows</span>
+                          </li>
+                          <li class="step-list-item">
+                            <i class="bi bi-check-circle-fill"></i>
+                            <span>No planning documents required</span>
+                          </li>
+                          <li class="step-list-item">
+                            <i class="bi bi-check-circle-fill"></i>
+                            <span>Automatically follows best practices</span>
+                          </li>
+                        </ul>
+                      </div>
+                      <a href="#" class="btn-step-action">
+                        Start planning with AI
+                        <i class="bi bi-arrow-right"></i>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Step 2: BUILD -->
+                <div class="col-lg-4 col-md-6">
+                  <div class="step-card">
+                    <div class="step-card-content">
+                      <h3 class="step-number"><span class="step-highlight">STEP 02</span> - BUILD</h3>
+                      <div class="step-details">
+                        <h4 class="step-agent-title">AI Workflow Builder</h4>
+                        <p class="step-description">Instant workflow generation & deployment</p>
+                        <ul class="step-list">
+                          <li class="step-list-item">
+                            <i class="bi bi-check-circle-fill"></i>
+                            <span>Automatically builds workflows</span>
+                          </li>
+                          <li class="step-list-item">
+                            <i class="bi bi-check-circle-fill"></i>
+                            <span>Pushes directly to your n8n instance</span>
+                          </li>
+                          <li class="step-list-item">
+                            <i class="bi bi-check-circle-fill"></i>
+                            <span>Works with custom & advanced nodes</span>
+                          </li>
+                        </ul>
+                      </div>
+                      <a href="#" class="btn-step-action">
+                        Build & deploy instantly
+                        <i class="bi bi-arrow-right"></i>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Step 3: REFINE -->
+                <div class="col-lg-4 col-md-6">
+                  <div class="step-card">
+                    <div class="step-card-content">
+                      <h3 class="step-number"><span class="step-highlight">STEP 03</span> - REFINE</h3>
+                      <div class="step-details">
+                        <h4 class="step-agent-title">Governor & Evaluation Agent</h4>
+                        <p class="step-description">Self-healing workflows that improve over time</p>
+                        <ul class="step-list">
+                          <li class="step-list-item">
+                            <i class="bi bi-check-circle-fill"></i>
+                            <span>Runs on errors or schedule</span>
+                          </li>
+                          <li class="step-list-item">
+                            <i class="bi bi-check-circle-fill"></i>
+                            <span>Calculates enterprise readiness score</span>
+                          </li>
+                          <li class="step-list-item">
+                            <i class="bi bi-check-circle-fill"></i>
+                            <span>Fixes issues automatically if validation<br />fails</span>
+                          </li>
+                        </ul>
+                      </div>
+                      <a href="javascript:void(0)" class="btn-step-action" onclick="openSubscribeModal()">
+                        Start for free
+                        <i class="bi bi-arrow-right"></i>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Workflow Pipeline -->
+    <section id="workflow-pipeline" class="section-workflow-pipeline">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-12">
+            <!-- Section Header -->
+            <div class="section-header-light" data-aos="fade-up" data-aos-duration="800">
+              <div class="badge-group-light">
+                <span>WORKFLOW PIPELINE</span>
+              </div>
+              <h2 class="section-title-light">FlowPilot AI Workflow Pipeline</h2>
+              <p class="section-subtitle-light">A fully automated lifecycle - from requirement to governance.</p>
+            </div>
+
+            <!-- Pipeline Flow -->
+            <div class="pipeline-flow" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+              <!-- Customer -->
+              <div class="pipeline-item">
+                <div class="pipeline-image">
+                  <img src="../wp-content/uploads/customer.png" alt="Customer" />
+                </div>
+                <div class="pipeline-label">
+                  <span>Customer</span>
+                </div>
+              </div>
+
+              <!-- Arrow -->
+              <div class="pipeline-arrow">
+                <img src="../wp-content/uploads/arrow.svg" alt="Arrow" />
+              </div>
+
+              <!-- Requirement Agent -->
+              <div class="pipeline-item">
+                <div class="pipeline-image">
+                  <img src="../wp-content/uploads/requirement-agent.png" alt="Requirement Agent" />
+                </div>
+                <div class="pipeline-label">
+                  <span>Requirement Agent</span>
+                </div>
+              </div>
+
+              <!-- Arrow -->
+              <div class="pipeline-arrow">
+                <img src="../wp-content/uploads/arrow.svg" alt="Arrow" />
+              </div>
+
+              <!-- Workflow Builder -->
+              <div class="pipeline-item">
+                <div class="pipeline-image">
+                  <img src="../wp-content/uploads/workflow-builder.png" alt="Workflow Builder" />
+                </div>
+                <div class="pipeline-label">
+                  <span>Workflow Builder</span>
+                </div>
+              </div>
+
+              <!-- Arrow -->
+              <div class="pipeline-arrow">
+                <img src="../wp-content/uploads/arrow.svg" alt="Arrow" />
+              </div>
+
+              <!-- n8n -->
+              <div class="pipeline-item pipeline-item-small">
+                <div class="pipeline-image">
+                  <img src="../wp-content/uploads/n8n.png" alt="n8n" />
+                </div>
+                <div class="pipeline-label">
+                  <span>n8n</span>
+                </div>
+              </div>
+
+              <!-- Arrow -->
+              <div class="pipeline-arrow">
+                <img src="../wp-content/uploads/arrow.svg" alt="Arrow" />
+              </div>
+
+              <!-- Governor Agent -->
+              <div class="pipeline-item">
+                <div class="pipeline-image">
+                  <img src="../wp-content/uploads/governor-agent.png" alt="Governor Agent" />
+                </div>
+                <div class="pipeline-label">
+                  <span>Governor Agent</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Comparison (Without vs With) -->
+    <section id="comparison" class="section-comparison">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-12">
+            <!-- Section Header -->
+            <div class="section-header" data-aos="fade-up" data-aos-duration="800">
+              <div class="badge-group-dark">
+                <span>WITHOUT vs WITH FLOWPILOT AI</span>
+              </div>
+              <h2 class="section-title">Stop wasting time on manual workflow building</h2>
+            </div>
+
+            <!-- Comparison Cards Row -->
+            <div class="comparison-cards-row" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+              <div class="row g-4">
+                <!-- Without FlowPilot AI Card -->
+                <div class="col-lg-6">
+                  <div class="comparison-card comparison-card-without">
+                    <div class="comparison-card-header">
+                      <h3 class="comparison-card-title">Without FlowPilot AI</h3>
+                      <div class="comparison-card-glow comparison-card-glow-red"></div>
+                    </div>
+                    <div class="comparison-card-content">
+                      <ul class="comparison-list">
+                        <li class="comparison-list-item">
+                          <span class="comparison-icon comparison-icon-red">
+                            <i class="bi bi-x-lg"></i>
+                          </span>
+                          <span>Visual requirement-to-workflow mapping</span>
+                        </li>
+                        <li class="comparison-list-item">
+                          <span class="comparison-icon comparison-icon-red">
+                            <i class="bi bi-x-lg"></i>
+                          </span>
+                          <span>Trial-and-error debugging</span>
+                        </li>
+                        <li class="comparison-list-item">
+                          <span class="comparison-icon comparison-icon-red">
+                            <i class="bi bi-x-lg"></i>
+                          </span>
+                          <span>Inconsistent results</span>
+                        </li>
+                        <li class="comparison-list-item">
+                          <span class="comparison-icon comparison-icon-red">
+                            <i class="bi bi-x-lg"></i>
+                          </span>
+                          <span>Developer frustration</span>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- With FlowPilot AI Card -->
+                <div class="col-lg-6">
+                  <div class="comparison-card comparison-card-with">
+                    <div class="comparison-card-header">
+                      <h3 class="comparison-card-title">With FlowPilot AI</h3>
+                      <div class="comparison-card-glow comparison-card-glow-green"></div>
+                    </div>
+                    <div class="comparison-card-content">
+                      <ul class="comparison-list">
+                        <li class="comparison-list-item">
+                          <span class="comparison-icon comparison-icon-green">
+                            <i class="bi bi-check-lg"></i>
+                          </span>
+                          <span>Workflows in minutes</span>
+                        </li>
+                        <li class="comparison-list-item">
+                          <span class="comparison-icon comparison-icon-green">
+                            <i class="bi bi-check-lg"></i>
+                          </span>
+                          <span>Auto-configured nodes</span>
+                        </li>
+                        <li class="comparison-list-item">
+                          <span class="comparison-icon comparison-icon-green">
+                            <i class="bi bi-check-lg"></i>
+                          </span>
+                          <span>Reliable & validated</span>
+                        </li>
+                        <li class="comparison-list-item">
+                          <span class="comparison-icon comparison-icon-green">
+                            <i class="bi bi-check-lg"></i>
+                          </span>
+                          <span>Developer joy</span>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Pricing -->
+    <section id="pricing" class="section-pricing">
+      <div class="section">
+        <div class="container">
           <div class="row">
-            <div class="col-12 col-xl-6">
-              <h3 class="title">
-                Get Started with <br />
-                <span>Virtualized Connect</span>
-              </h3>
-              <p class="des">
-                The contact form should be designed to capture necessary information for a sales inquiry or a demo
-                request, while being concise to maximize completion rates. 
-              </p>
-              <div class="contact-details">
-                <div class="c-icon-wrap">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 50 50" fill="none">
-                    <path
-                      d="M45.8332 12.4997C45.8332 10.208 43.9582 8.33301 41.6665 8.33301H8.33317C6.0415 8.33301 4.1665 10.208 4.1665 12.4997V37.4997C4.1665 39.7913 6.0415 41.6663 8.33317 41.6663H41.6665C43.9582 41.6663 45.8332 39.7913 45.8332 37.4997V12.4997ZM41.6665 12.4997L24.9998 22.9163L8.33317 12.4997H41.6665ZM41.6665 37.4997H8.33317V16.6663L24.9998 27.083L41.6665 16.6663V37.4997Z"
-                      fill="#036DEE"
-                    />
-                  </svg>
-                </div>
-                <div class="c-data">
-                  <p class="email-title">E- mail</p>
-                  <p class="email">codimite@gmail.com</p>
+            <div class="col-12">
+              <!-- Header -->
+              <div class="pricing-header" data-aos="fade-up">
+                <span class="badge-pricing">PRICING</span>
+                <h2 class="pricing-title">Choose your <span class="highlight">perfect plan</span></h2>
+              </div>
+
+              <!-- Plan Switcher -->
+              <div class="plan-switcher-wrapper" data-aos="fade-up" data-aos-delay="100">
+                <div class="plan-switcher">
+                  <button class="plan-switch-btn active" data-plan="monthly">Monthly billing</button>
+                  <button class="plan-switch-btn" data-plan="annually">
+                    Annually billing
+                    <span class="save-badge">Save 30%</span>
+                  </button>
                 </div>
               </div>
-              <div class="contact-details">
-                <div class="c-icon-wrap">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 50 50" fill="none">
-                    <path
-                      d="M41.5625 43.75C37.2222 43.75 32.934 42.8042 28.6979 40.9125C24.4618 39.0208 20.6076 36.3382 17.1354 32.8646C13.6632 29.391 10.9812 25.5368 9.08958 21.3021C7.19792 17.0674 6.25139 12.7792 6.25 8.4375C6.25 7.8125 6.45833 7.29167 6.875 6.875C7.29167 6.45833 7.8125 6.25 8.4375 6.25H16.875C17.3611 6.25 17.7951 6.41528 18.1771 6.74583C18.559 7.07639 18.7847 7.46667 18.8542 7.91667L20.2083 15.2083C20.2778 15.7639 20.2604 16.2326 20.1562 16.6146C20.0521 16.9965 19.8611 17.3264 19.5833 17.6042L14.5312 22.7083C15.2257 23.9931 16.05 25.234 17.0042 26.4312C17.9583 27.6285 19.009 28.7833 20.1562 29.8958C21.2326 30.9722 22.3611 31.9708 23.5417 32.8917C24.7222 33.8125 25.9722 34.6542 27.2917 35.4167L32.1875 30.5208C32.5 30.2083 32.9083 29.9743 33.4125 29.8187C33.9167 29.6632 34.4111 29.6194 34.8958 29.6875L42.0833 31.1458C42.5694 31.2847 42.9687 31.5368 43.2812 31.9021C43.5937 32.2674 43.75 32.675 43.75 33.125V41.5625C43.75 42.1875 43.5417 42.7083 43.125 43.125C42.7083 43.5417 42.1875 43.75 41.5625 43.75ZM12.5521 18.75L15.9896 15.3125L15.1042 10.4167H10.4688C10.6424 11.8403 10.8854 13.2465 11.1979 14.6354C11.5104 16.0243 11.9618 17.3958 12.5521 18.75ZM31.1979 37.3958C32.5521 37.9861 33.9326 38.4549 35.3396 38.8021C36.7465 39.1493 38.1611 39.375 39.5833 39.4792V34.8958L34.6875 33.9062L31.1979 37.3958Z"
-                      fill="#036DEE"
-                    />
-                  </svg>
-                </div>
-                <div class="c-data">
-                  <p class="email-title">Contact</p>
-                  <p class="email">+94-0112-754-203</p>
-                </div>
-              </div>
-            </div>
-            <div class="col-12 col-xl-6">
-              <div class="form-section">
-                <div class="form-inner">
-                  <p class="form-title">Let’s <span>Connect</span></p>
-                  <div class="form-container">dsfsdfsf</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <section class="sec-type-1">
-      <!-- Logo Bubbles Background -->
-      <div class="logo-bubbles">
-        <!-- Chrome Logo Bubbles -->
-        <div class="bubble chrome-bubble bubble-1">
-          <svg xmlns="http://www.w3.org/2000/svg" fill="#036DEE" viewBox="0 0 32 32">
-            <path
-              d="M21.25 11.031h-10.063c-0.969 0-1.844 0.313-2.625 0.781-1.344 0.844-2.25 2.344-2.313 4.031l-3.875-6.719c2.063-2.625 5.219-4.344 8.813-4.344 4.406 0 8.25 2.563 10.063 6.25zM1.875 9.75l5 8.688c0.031 0.031 0.031 0.063 0.063 0.094 0.438 0.781 1.125 1.406 1.938 1.844 0.719 0.344 1.469 0.594 2.313 0.594s1.625-0.25 2.344-0.594l-3.906 6.719c-5.438-0.781-9.625-5.438-9.625-11.094 0-2.313 0.688-4.469 1.875-6.25zM13.813 11.813h7.781c0.5 1.281 0.813 2.719 0.813 4.188 0 6.188-5.031 11.188-11.219 11.188-0.25 0-0.469 0-0.719-0.031l5-8.625c0.031-0.031 0.031-0.063 0.063-0.094 0.406-0.75 0.625-1.563 0.625-2.438v-0.156c-0.063-1.688-1-3.188-2.344-4.031zM7.469 16c0-2.094 1.625-3.75 3.719-3.75s3.75 1.656 3.75 3.75-1.656 3.75-3.75 3.75-3.719-1.656-3.719-3.75z"
-            />
-          </svg>
-        </div>
-        <div class="bubble chrome-bubble bubble-2">
-          <svg xmlns="http://www.w3.org/2000/svg" fill="#2B7DE9" viewBox="0 0 32 32">
-            <path
-              d="M21.25 11.031h-10.063c-0.969 0-1.844 0.313-2.625 0.781-1.344 0.844-2.25 2.344-2.313 4.031l-3.875-6.719c2.063-2.625 5.219-4.344 8.813-4.344 4.406 0 8.25 2.563 10.063 6.25zM1.875 9.75l5 8.688c0.031 0.031 0.031 0.063 0.063 0.094 0.438 0.781 1.125 1.406 1.938 1.844 0.719 0.344 1.469 0.594 2.313 0.594s1.625-0.25 2.344-0.594l-3.906 6.719c-5.438-0.781-9.625-5.438-9.625-11.094 0-2.313 0.688-4.469 1.875-6.25zM13.813 11.813h7.781c0.5 1.281 0.813 2.719 0.813 4.188 0 6.188-5.031 11.188-11.219 11.188-0.25 0-0.469 0-0.719-0.031l5-8.625c0.031-0.031 0.031-0.063 0.063-0.094 0.406-0.75 0.625-1.563 0.625-2.438v-0.156c-0.063-1.688-1-3.188-2.344-4.031zM7.469 16c0-2.094 1.625-3.75 3.719-3.75s3.75 1.656 3.75 3.75-1.656 3.75-3.75 3.75-3.719-1.656-3.719-3.75z"
-            />
-          </svg>
-        </div>
-        <div class="bubble chrome-bubble bubble-3">
-          <svg xmlns="http://www.w3.org/2000/svg" fill="#4A8EF7" viewBox="0 0 32 32">
-            <path
-              d="M21.25 11.031h-10.063c-0.969 0-1.844 0.313-2.625 0.781-1.344 0.844-2.25 2.344-2.313 4.031l-3.875-6.719c2.063-2.625 5.219-4.344 8.813-4.344 4.406 0 8.25 2.563 10.063 6.25zM1.875 9.75l5 8.688c0.031 0.031 0.031 0.063 0.063 0.094 0.438 0.781 1.125 1.406 1.938 1.844 0.719 0.344 1.469 0.594 2.313 0.594s1.625-0.25 2.344-0.594l-3.906 6.719c-5.438-0.781-9.625-5.438-9.625-11.094 0-2.313 0.688-4.469 1.875-6.25zM13.813 11.813h7.781c0.5 1.281 0.813 2.719 0.813 4.188 0 6.188-5.031 11.188-11.219 11.188-0.25 0-0.469 0-0.719-0.031l5-8.625c0.031-0.031 0.031-0.063 0.063-0.094 0.406-0.75 0.625-1.563 0.625-2.438v-0.156c-0.063-1.688-1-3.188-2.344-4.031zM7.469 16c0-2.094 1.625-3.75 3.719-3.75s3.75 1.656 3.75 3.75-1.656 3.75-3.75 3.75-3.719-1.656-3.719-3.75z"
-            />
-          </svg>
-        </div>
-        <div class="bubble chrome-bubble bubble-4">
-          <svg xmlns="http://www.w3.org/2000/svg" fill="#1E5CC9" viewBox="0 0 32 32">
-            <path
-              d="M21.25 11.031h-10.063c-0.969 0-1.844 0.313-2.625 0.781-1.344 0.844-2.25 2.344-2.313 4.031l-3.875-6.719c2.063-2.625 5.219-4.344 8.813-4.344 4.406 0 8.25 2.563 10.063 6.25zM1.875 9.75l5 8.688c0.031 0.031 0.031 0.063 0.063 0.094 0.438 0.781 1.125 1.406 1.938 1.844 0.719 0.344 1.469 0.594 2.313 0.594s1.625-0.25 2.344-0.594l-3.906 6.719c-5.438-0.781-9.625-5.438-9.625-11.094 0-2.313 0.688-4.469 1.875-6.25zM13.813 11.813h7.781c0.5 1.281 0.813 2.719 0.813 4.188 0 6.188-5.031 11.188-11.219 11.188-0.25 0-0.469 0-0.719-0.031l5-8.625c0.031-0.031 0.031-0.063 0.063-0.094 0.406-0.75 0.625-1.563 0.625-2.438v-0.156c-0.063-1.688-1-3.188-2.344-4.031zM7.469 16c0-2.094 1.625-3.75 3.719-3.75s3.75 1.656 3.75 3.75-1.656 3.75-3.75 3.75-3.719-1.656-3.719-3.75z"
-            />
-          </svg>
-        </div>
 
-        <!-- Windows Logo Bubbles -->
-        <div class="bubble windows-bubble bubble-5">
-          <svg xmlns="http://www.w3.org/2000/svg" fill="#036DEE" viewBox="0 0 512 512">
-            <path
-              d="M106.669,52.438c0,0,102.123-55.525,189.491,11.392l-48.896,167.995c0,0-54.756-37.67-95.361-33.602c-40.605,4.079-94.13,23.508-94.13,23.508L106.669,52.438z M0.5,420.566c22.54-11.653,56.372-17.559,95.35-20.823c39.011-3.255,93.91,32.468,93.91,32.468l49.401-169.776c-7.817-5.618-44.168-30.094-89.666-33.348c-45.52-3.255-100.354,22.243-100.354,22.243L0.5,420.566z M216.104,447.165c8.928,3.519,38.22,31.38,86.972,33.854c48.763,2.419,102.541-22.749,102.541-22.749s47.894-167.6,48.861-168.249c0.33-0.176-0.604,0.484-0.968,0.649c-45.596,17.845-68.872,20.506-102.496,21.309c-34.141,0.824-86.269-33.095-86.269-33.095L216.104,447.165z M322.01,81.575l-48.995,167.017c0,0,39.803,39,95.867,35.768c56.098-3.267,86.532-20.945,93.976-23.442L511.5,92.416c0,0-64.606,26.982-106.851,22.09C362.384,109.613,336.094,91.657,322.01,81.575z"
-            />
-          </svg>
-        </div>
-        <div class="bubble windows-bubble bubble-6">
-          <svg xmlns="http://www.w3.org/2000/svg" fill="#2B7DE9" viewBox="0 0 512 512">
-            <path
-              d="M106.669,52.438c0,0,102.123-55.525,189.491,11.392l-48.896,167.995c0,0-54.756-37.67-95.361-33.602c-40.605,4.079-94.13,23.508-94.13,23.508L106.669,52.438z M0.5,420.566c22.54-11.653,56.372-17.559,95.35-20.823c39.011-3.255,93.91,32.468,93.91,32.468l49.401-169.776c-7.817-5.618-44.168-30.094-89.666-33.348c-45.52-3.255-100.354,22.243-100.354,22.243L0.5,420.566z M216.104,447.165c8.928,3.519,38.22,31.38,86.972,33.854c48.763,2.419,102.541-22.749,102.541-22.749s47.894-167.6,48.861-168.249c0.33-0.176-0.604,0.484-0.968,0.649c-45.596,17.845-68.872,20.506-102.496,21.309c-34.141,0.824-86.269-33.095-86.269-33.095L216.104,447.165z M322.01,81.575l-48.995,167.017c0,0,39.803,39,95.867,35.768c56.098-3.267,86.532-20.945,93.976-23.442L511.5,92.416c0,0-64.606,26.982-106.851,22.09C362.384,109.613,336.094,91.657,322.01,81.575z"
-            />
-          </svg>
-        </div>
-        <div class="bubble windows-bubble bubble-7">
-          <svg xmlns="http://www.w3.org/2000/svg" fill="#4A8EF7" viewBox="0 0 512 512">
-            <path
-              d="M106.669,52.438c0,0,102.123-55.525,189.491,11.392l-48.896,167.995c0,0-54.756-37.67-95.361-33.602c-40.605,4.079-94.13,23.508-94.13,23.508L106.669,52.438z M0.5,420.566c22.54-11.653,56.372-17.559,95.35-20.823c39.011-3.255,93.91,32.468,93.91,32.468l49.401-169.776c-7.817-5.618-44.168-30.094-89.666-33.348c-45.52-3.255-100.354,22.243-100.354,22.243L0.5,420.566z M216.104,447.165c8.928,3.519,38.22,31.38,86.972,33.854c48.763,2.419,102.541-22.749,102.541-22.749s47.894-167.6,48.861-168.249c0.33-0.176-0.604,0.484-0.968,0.649c-45.596,17.845-68.872,20.506-102.496,21.309c-34.141,0.824-86.269-33.095-86.269-33.095L216.104,447.165z M322.01,81.575l-48.995,167.017c0,0,39.803,39,95.867,35.768c56.098-3.267,86.532-20.945,93.976-23.442L511.5,92.416c0,0-64.606,26.982-106.851,22.09C362.384,109.613,336.094,91.657,322.01,81.575z"
-            />
-          </svg>
-        </div>
-        <div class="bubble windows-bubble bubble-8">
-          <svg xmlns="http://www.w3.org/2000/svg" fill="#1E5CC9" viewBox="0 0 512 512">
-            <path
-              d="M106.669,52.438c0,0,102.123-55.525,189.491,11.392l-48.896,167.995c0,0-54.756-37.67-95.361-33.602c-40.605,4.079-94.13,23.508-94.13,23.508L106.669,52.438z M0.5,420.566c22.54-11.653,56.372-17.559,95.35-20.823c39.011-3.255,93.91,32.468,93.91,32.468l49.401-169.776c-7.817-5.618-44.168-30.094-89.666-33.348c-45.52-3.255-100.354,22.243-100.354,22.243L0.5,420.566z M216.104,447.165c8.928,3.519,38.22,31.38,86.972,33.854c48.763,2.419,102.541-22.749,102.541-22.749s47.894-167.6,48.861-168.249c0.33-0.176-0.604,0.484-0.968,0.649c-45.596,17.845-68.872,20.506-102.496,21.309c-34.141,0.824-86.269-33.095-86.269-33.095L216.104,447.165z M322.01,81.575l-48.995,167.017c0,0,39.803,39,95.867,35.768c56.098-3.267,86.532-20.945,93.976-23.442L511.5,92.416c0,0-64.606,26.982-106.851,22.09C362.384,109.613,336.094,91.657,322.01,81.575z"
-            />
-          </svg>
-        </div>
-      </div>
-
-      <div class="bg-img-1">
-        <svg xmlns="http://www.w3.org/2000/svg" width="348" height="75" viewBox="0 0 348 75" fill="none">
-          <path
-            d="M0.365113 73.2276C-0.0614429 73.5784 -0.122845 74.2086 0.227966 74.6351C0.578778 75.0617 1.20896 75.1231 1.63551 74.7723L1.00031 73.9999L0.365113 73.2276ZM348 56L346.293 44.5799L337.257 51.7682L348 56ZM1.00031 73.9999L1.63551 74.7723C2.15153 74.3479 2.66922 73.9253 3.18854 73.5046L2.55905 72.7276L1.92955 71.9506C1.40642 72.3744 0.884936 72.8001 0.365113 73.2276L1.00031 73.9999ZM5.70595 70.2161L6.32402 71.0022C7.37564 70.1753 8.43366 69.3558 9.4979 68.5437L8.89124 67.7487L8.28458 66.9538C7.21273 67.7717 6.1471 68.5971 5.08787 69.4299L5.70595 70.2161ZM12.1119 65.3272L12.7072 66.1307C13.7813 65.335 14.8614 64.5466 15.9474 63.7656L15.3636 62.9537L14.7797 62.1419C13.6861 62.9284 12.5984 63.7223 11.5167 64.5236L12.1119 65.3272ZM18.6504 60.6245L19.2229 61.4444C20.3204 60.6781 21.4235 59.9191 22.5323 59.1675L21.9711 58.3397L21.41 57.512C20.2937 58.2688 19.1829 59.033 18.0779 59.8046L18.6504 60.6245ZM25.3183 56.1037L25.8681 56.9389C26.9855 56.2034 28.1082 55.4752 29.2361 54.7544L28.6975 53.9118L28.159 53.0692C27.0236 53.7948 25.8934 54.5279 24.7685 55.2684L25.3183 56.1037ZM32.1078 51.7641L32.635 52.6138C33.7715 51.9086 34.913 51.2107 36.0594 50.5202L35.5434 49.6636L35.0274 48.807C33.8735 49.5021 32.7245 50.2045 31.5805 50.9144L32.1078 51.7641ZM39.0067 47.608L39.5115 48.4712C40.6669 47.7955 41.827 47.1272 42.9916 46.4663L42.498 45.5966L42.0044 44.7269C40.8324 45.3921 39.6648 46.0647 38.5019 46.7447L39.0067 47.608ZM46.0139 43.6308L46.4964 44.5067C47.6684 43.8612 48.8448 43.223 50.0252 42.5922L49.554 41.7102L49.0827 40.8283C47.8947 41.463 46.711 42.1052 45.5315 42.7548L46.0139 43.6308ZM53.1188 39.834L53.579 40.7219C54.7675 40.1059 55.9599 39.4972 57.1562 38.896L56.7071 38.0025L56.258 37.109C55.0544 37.714 53.8545 38.3264 52.6587 38.9462L53.1188 39.834ZM60.3171 36.2159L60.7551 37.1148C61.9584 36.5285 63.1654 35.9495 64.3759 35.378L63.9489 34.4737L63.5219 33.5695C62.3041 34.1445 61.0898 34.727 59.8791 35.3169L60.3171 36.2159ZM67.6017 32.7761L68.0176 33.6855C69.2353 33.1285 70.4564 32.5789 71.6806 32.0367L71.2756 31.1224L70.8707 30.208C69.6391 30.7535 68.4108 31.3063 67.1857 31.8667L67.6017 32.7761ZM74.9684 29.5134L75.3624 30.4325C76.5927 29.9052 77.826 29.3853 79.0621 28.8728L78.6791 27.9491L78.2962 27.0253C77.0527 27.5408 75.8121 28.0638 74.5745 28.5942L74.9684 29.5134ZM82.4107 26.428L82.7826 27.3562C84.0259 26.858 85.2717 26.3672 86.5201 25.8839L86.1591 24.9514L85.7981 24.0188C84.5424 24.5049 83.2892 24.9986 82.0387 25.4997L82.4107 26.428ZM89.9225 23.5198L90.2725 24.4565C91.5273 23.9876 92.7845 23.5262 94.0437 23.0723L93.7046 22.1315L93.3656 21.1908C92.099 21.6473 90.8345 22.1114 89.5724 22.5831L89.9225 23.5198ZM97.5038 20.7871L97.832 21.7317C99.0968 21.2924 100.364 20.8606 101.632 20.4364L101.315 19.488L100.998 18.5396C99.722 18.9663 98.4478 19.4006 97.1757 19.8424L97.5038 20.7871ZM105.141 18.233L105.447 19.185C106.724 18.7745 108.002 18.3716 109.282 17.9763L108.987 17.0208L108.692 16.0654C107.405 16.4629 106.119 16.8682 104.835 17.2811L105.141 18.233ZM112.841 15.8545L113.125 16.8133C114.408 16.4331 115.693 16.0606 116.978 15.6957L116.705 14.7337L116.432 13.7717C115.139 14.1387 113.847 14.5133 112.557 14.8957L112.841 15.8545ZM120.593 13.6543L120.855 14.6194C122.148 14.2684 123.442 13.9251 124.737 13.5895L124.486 12.6215L124.235 11.6534C122.933 11.9909 121.631 12.3362 120.331 12.6892L120.593 13.6543ZM128.385 11.6351L128.625 12.606C129.928 12.2842 131.232 11.9703 132.536 11.6642L132.308 10.6907L132.079 9.71713C130.767 10.025 129.456 10.3407 128.145 10.6643L128.385 11.6351ZM136.236 9.79266L136.453 10.7688C137.76 10.4782 139.066 10.1954 140.373 9.92047L140.167 8.9419L139.961 7.96332C138.647 8.23982 137.333 8.52423 136.019 8.81653L136.236 9.79266ZM144.117 8.13468L144.312 9.11558C145.628 8.85461 146.944 8.60163 148.26 8.35664L148.077 7.37354L147.894 6.39043C146.57 6.63684 145.247 6.89129 143.923 7.15377L144.117 8.13468ZM152.036 6.66052L152.207 7.64571C153.528 7.41575 154.848 7.19388 156.168 6.98009L156.009 5.99295L155.849 5.00582C154.521 5.22086 153.193 5.44404 151.864 5.67534L152.036 6.66052ZM159.995 5.37149L160.143 6.36046C161.468 6.16208 162.791 5.97187 164.114 5.78984L163.977 4.79918L163.841 3.80852C162.511 3.99163 161.179 4.18297 159.847 4.38253L159.995 5.37149ZM167.968 4.2743L168.092 5.26653C169.426 5.09927 170.758 4.94036 172.089 4.78981L171.977 3.79615L171.865 2.80248C170.525 2.95394 169.185 3.11381 167.843 3.28208L167.968 4.2743ZM175.978 3.36832L176.078 4.36328C177.41 4.22911 178.741 4.10336 180.069 3.98603L179.981 2.98991L179.893 1.99379C178.556 2.11183 177.218 2.23836 175.878 2.37336L175.978 3.36832ZM184.008 2.65962L184.084 3.65677C185.42 3.5556 186.754 3.46301 188.086 3.37903L188.023 2.38101L187.96 1.38299C186.62 1.46751 185.277 1.56067 183.933 1.66247L184.008 2.65962ZM192.034 2.15372L192.084 3.15246C193.429 3.08486 194.771 3.02609 196.111 2.97617L196.073 1.97686L196.036 0.977553C194.688 1.0278 193.337 1.08695 191.984 1.15498L192.034 2.15372ZM200.097 1.85322L200.121 2.85293C201.458 2.82064 202.791 2.79724 204.122 2.78273L204.111 1.78279L204.1 0.782848C202.761 0.797453 201.418 0.821011 200.073 0.853511L200.097 1.85322ZM208.156 1.76603L208.154 2.76603C209.494 2.76959 210.832 2.78227 212.165 2.8041L212.182 1.80424L212.198 0.804369C210.855 0.782391 209.509 0.769617 208.159 0.766035L208.156 1.76603ZM216.194 1.89771L216.164 2.89726C217.511 2.93804 218.854 2.98826 220.193 3.04794L220.238 2.04893L220.282 1.04992C218.934 0.989821 217.581 0.939242 216.224 0.898172L216.194 1.89771ZM224.257 2.25706L224.198 3.25533C225.533 3.33415 226.863 3.42249 228.189 3.52037L228.263 2.52308L228.336 1.5258C227.001 1.4272 225.66 1.3382 224.316 1.2588L224.257 2.25706ZM232.296 2.85143L232.207 3.84749C233.542 3.96633 234.871 4.09499 236.196 4.23346L236.3 3.23888L236.404 2.2443C235.069 2.10476 233.729 1.97512 232.385 1.85537L232.296 2.85143ZM240.293 3.68793L240.173 4.68076C241.511 4.84187 242.843 5.01318 244.169 5.19469L244.305 4.20392L244.441 3.21316C243.104 3.03018 241.761 2.8575 240.412 2.69511L240.293 3.68793ZM248.282 4.78145L248.13 5.76985C249.455 5.97346 250.774 6.18746 252.087 6.41185L252.255 5.42616L252.424 4.44046C251.1 4.21415 249.77 3.99835 248.434 3.79305L248.282 4.78145ZM256.233 6.14171L256.047 7.12433C257.36 7.37246 258.667 7.63123 259.966 7.90065L260.169 6.92147L260.372 5.9423C259.061 5.67046 257.743 5.4094 256.418 5.1591L256.233 6.14171ZM264.113 7.77684L263.892 8.75213C265.203 9.04905 266.506 9.35708 267.801 9.67622L268.04 8.70527L268.279 7.73432C266.972 7.41214 265.657 7.10123 264.334 6.80155L264.113 7.77684ZM271.919 9.70082L271.661 10.667C272.964 11.0148 274.258 11.3742 275.544 11.7451L275.821 10.7843L276.098 9.82349C274.8 9.44882 273.493 9.08588 272.177 8.73466L271.919 9.70082ZM279.678 11.9402L279.381 12.8951C280.657 13.2918 281.923 13.7003 283.18 14.1205L283.497 13.1721L283.814 12.2237C282.544 11.799 281.264 11.3862 279.975 10.9853L279.678 11.9402ZM287.322 14.4976L286.984 15.4388C288.241 15.8903 289.489 16.354 290.726 16.8299L291.085 15.8966L291.444 14.9633C290.193 14.4819 288.931 14.013 287.659 13.5564L287.322 14.4976ZM294.832 17.3882L294.451 18.3129C295.692 18.8241 296.922 19.348 298.14 19.8847L298.543 18.9695L298.947 18.0544C297.713 17.5111 296.468 16.9809 295.212 16.4636L294.832 17.3882ZM302.187 20.6285L301.761 21.5333C302.981 22.1072 304.188 22.6942 305.382 23.2946L305.831 22.4011L306.28 21.5077C305.07 20.8994 303.848 20.3048 302.613 19.7237L302.187 20.6285ZM309.398 24.2543L308.925 25.1354C310.105 25.7685 311.271 26.4151 312.423 27.0753L312.92 26.2076L313.417 25.34C312.249 24.6705 311.066 24.0149 309.871 23.3732L309.398 24.2543ZM316.392 28.2637L315.87 29.1167C317.006 29.8113 318.126 30.5198 319.232 31.2422L319.779 30.405L320.326 29.5677C319.203 28.8345 318.066 28.1154 316.914 27.4106L316.392 28.2637ZM323.133 32.6697L322.561 33.4897C323.655 34.2533 324.733 35.0312 325.795 35.8234L326.393 35.0219L326.991 34.2204C325.912 33.4154 324.817 32.6252 323.706 31.8497L323.133 32.6697ZM329.583 37.4841L328.959 38.2656C330.004 39.0992 331.031 39.9476 332.04 40.8109L332.69 40.0508L333.34 39.2907C332.313 38.4127 331.269 37.55 330.207 36.7026L329.583 37.4841ZM335.699 42.7144L335.024 43.4516C336.009 44.3546 336.976 45.2728 337.924 46.2062L338.625 45.4936L339.327 44.781C338.362 43.8307 337.378 42.8961 336.375 41.9773L335.699 42.7144ZM341.439 48.3656L340.712 49.0522C341.627 50.0214 342.523 51.0059 343.399 52.0059L344.152 51.3469L344.904 50.6878C344.011 49.669 343.098 48.666 342.166 47.679L341.439 48.3656Z"
-            fill="#036DEE"
-          />
-        </svg>
-      </div>
-      <div class="bg-img-2">
-        <svg xmlns="http://www.w3.org/2000/svg" width="188" height="69" viewBox="0 0 188 69" fill="none">
-          <path
-            d="M186.496 1.00012C149.496 51.0001 68.9995 84.5 1.49962 58.5"
-            stroke="#036DEE"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-dasharray="4 4"
-          />
-        </svg>
-      </div>
-      <div class="bg-img-3">
-        <svg xmlns="http://www.w3.org/2000/svg" width="94" height="39" viewBox="0 0 94 39" fill="none">
-          <path
-            d="M92.7905 38.9778C93.3305 39.0935 93.8621 38.7496 93.9778 38.2095C94.0935 37.6695 93.7496 37.1379 93.2095 37.0222L93 38L92.7905 38.9778ZM0.5 1L7.02088 10.5295L12.0132 0.117501L0.5 1ZM6.13292 3.68807L5.70479 4.59179C6.9816 5.19668 8.24325 5.79133 9.4898 6.37592L9.91439 5.47054L10.339 4.56516C9.09481 3.98168 7.83552 3.38813 6.56105 2.78436L6.13292 3.68807ZM13.6763 7.22555L13.2553 8.13264C14.5252 8.72196 15.7788 9.30048 17.016 9.86839L17.4331 8.95956L17.8503 8.05073C16.6156 7.48399 15.3646 6.90663 14.0972 6.31847L13.6763 7.22555ZM21.2345 10.6945L20.8213 11.6051C22.1047 12.1874 23.3695 12.7578 24.6161 13.3166L25.0251 12.4041L25.4342 11.4916C24.1904 10.9341 22.9283 10.3649 21.6477 9.78383L21.2345 10.6945ZM28.8092 14.0899L28.4044 15.0043C29.6931 15.5747 30.9611 16.1322 32.2085 16.677L32.6087 15.7606L33.009 14.8442C31.7646 14.3007 30.4997 13.7446 29.2139 13.1755L28.8092 14.0899ZM36.4356 17.4203L36.0401 18.3388C37.3413 18.8991 38.6187 19.445 39.8723 19.9767L40.2628 19.0561L40.6533 18.1355C39.403 17.6052 38.129 17.0608 36.8311 16.5019L36.4356 17.4203ZM44.094 20.6683L43.7088 21.5911C45.018 22.1376 46.2994 22.6678 47.5531 23.1821L47.9326 22.257L48.3122 21.3318C47.0623 20.819 45.7847 20.2903 44.4792 19.7454L44.094 20.6683ZM51.7815 23.8218L51.4079 24.7494C52.7306 25.2821 54.0197 25.7961 55.2754 26.2918L55.6426 25.3617L56.0098 24.4315C54.7584 23.9375 53.4736 23.4253 52.1552 22.8942L51.7815 23.8218ZM59.5162 26.8745L59.1559 27.8074C60.4952 28.3246 61.7922 28.8195 63.0475 29.2928L63.4003 28.3571L63.7531 27.4214C62.5029 26.95 61.2108 26.4571 59.8765 25.9417L59.5162 26.8745ZM67.2891 29.8042L66.9445 30.7429C68.3031 31.2416 69.6054 31.7122 70.8522 32.1562L71.1877 31.2142L71.5232 30.2721C70.2825 29.8303 68.9862 29.3619 67.6337 28.8654L67.2891 29.8042ZM75.1267 32.5931L74.8016 33.5388C76.2007 34.0198 77.5147 34.4619 78.7449 34.8676L79.0582 33.9179L79.3714 32.9682C78.1492 32.5651 76.8431 32.1258 75.4518 31.6475L75.1267 32.5931ZM83.0106 35.1897L82.7117 36.144C84.2211 36.6167 85.5555 37.0189 86.7186 37.3586L86.9989 36.3987L87.2793 35.4388C86.1288 35.1028 84.8067 34.7044 83.3095 34.2354L83.0106 35.1897ZM90.9883 37.5067L90.7364 38.4745C91.4189 38.6521 91.9287 38.7772 92.2698 38.8582C92.4403 38.8987 92.5687 38.9282 92.6553 38.9478C92.6986 38.9576 92.7315 38.9649 92.754 38.9698C92.7652 38.9723 92.7739 38.9742 92.78 38.9755C92.783 38.9762 92.7854 38.9767 92.7872 38.9771C92.788 38.9773 92.7887 38.9774 92.7893 38.9776C92.7896 38.9776 92.7898 38.9777 92.79 38.9777C92.7901 38.9777 92.7902 38.9777 92.7903 38.9778C92.7903 38.9778 92.7904 38.9778 92.7904 38.9778C92.7904 38.9778 92.7905 38.9778 93 38C93.2095 37.0222 93.2096 37.0222 93.2096 37.0222C93.2096 37.0222 93.2097 37.0222 93.2097 37.0222C93.2097 37.0222 93.2097 37.0222 93.2098 37.0222C93.2098 37.0223 93.2098 37.0223 93.2097 37.0222C93.2096 37.0222 93.2094 37.0222 93.209 37.0221C93.2081 37.0219 93.2067 37.0216 93.2045 37.0211C93.2003 37.0202 93.1934 37.0187 93.184 37.0166C93.1651 37.0125 93.1359 37.006 93.0961 36.997C93.0167 36.979 92.8955 36.9512 92.7321 36.9124C92.4051 36.8347 91.9092 36.7131 91.2403 36.539L90.9883 37.5067Z"
-            fill="#036DEE"
-          />
-        </svg>
-      </div>
-      <div class="container">
-        <div class="row justify-content-center">
-          <div class="col-12">
-            <h1 class="title">
-              Connect <span>Chromebooks</span> to <span>Windows</span> <br class="d-none d-lg-block" />
-              Servers Effortlessly
-            </h1>
-            <p class="des">Secure, seamless Remote Desktop with VAD, VDI, and Azure Virtual Desktop.</p>
-          </div>
-          <div class="col-12 btn-wrap">
-            <a href="#" class="watch-demo-btn">Watch Demo</a>
-            <a href="#" class="request-demo-btn">Try Virtualized Connect</a>
-          </div>
-          <div class="col-11">
-            <div class="img-wrap">
-              <img src="../wp-content/uploads/hero_img.png" alt="virtualized-connect-interface" />
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section class="sec-type-2 feature-cards">
-      <div class="container">
-        <div class="row justify-content-center">
-          <div class="col-12 text-center">
-            <div class="tag" data-aos="fade-down" data-aos-delay="100">Features</div>
-            <h2 class="title" data-aos="fade-up" data-aos-delay="200">
-              Virtualized Connect
-              <span
-                >Work <br />
-                Without Limits</span
-              >
-            </h2>
-            <h3 class="des" data-aos="fade-up" data-aos-delay="300">
-              Access apps and desktops anytime, securely and at scale
-            </h3>
-          </div>
-        </div>
-        <div class="row justify-content-center">
-          <div class="col-12 col-md-6 col-lg-4">
-            <div class="card">
-              <div class="icon-wrap">
-                <svg xmlns="http://www.w3.org/2000/svg" width="31" height="31" viewBox="0 0 31 31" fill="none">
-                  <path
-                    d="M10.8125 5.1875H7.6875C6.30679 5.1875 5.1875 6.30679 5.1875 7.6875V10.8125C5.1875 12.1932 6.30679 13.3125 7.6875 13.3125H10.8125C12.1932 13.3125 13.3125 12.1932 13.3125 10.8125V7.6875C13.3125 6.30679 12.1932 5.1875 10.8125 5.1875Z"
-                    stroke="white"
-                    stroke-width="1.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                  <path
-                    d="M19.9825 5.27298C20.4513 4.8043 21.0871 4.54102 21.75 4.54102C22.4129 4.54102 23.0487 4.8043 23.5175 5.27298L25.7275 7.48298C26.1962 7.9518 26.4595 8.58757 26.4595 9.25048C26.4595 9.91339 26.1962 10.5492 25.7275 11.018L23.5175 13.228C23.0487 13.6967 22.4129 13.9599 21.75 13.9599C21.0871 13.9599 20.4513 13.6967 19.9825 13.228L17.7725 11.018C17.3038 10.5492 17.0405 9.91339 17.0405 9.25048C17.0405 8.58757 17.3038 7.9518 17.7725 7.48298L19.9825 5.27298Z"
-                    stroke="white"
-                    stroke-width="1.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                  <path
-                    d="M11.4375 17.6875H7.0625C6.02697 17.6875 5.1875 18.527 5.1875 19.5625V23.9375C5.1875 24.973 6.02697 25.8125 7.0625 25.8125H11.4375C12.473 25.8125 13.3125 24.973 13.3125 23.9375V19.5625C13.3125 18.527 12.473 17.6875 11.4375 17.6875Z"
-                    stroke="white"
-                    stroke-width="1.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                  <path
-                    d="M23.3125 17.6875H20.1875C18.8068 17.6875 17.6875 18.8068 17.6875 20.1875V23.3125C17.6875 24.6932 18.8068 25.8125 20.1875 25.8125H23.3125C24.6932 25.8125 25.8125 24.6932 25.8125 23.3125V20.1875C25.8125 18.8068 24.6932 17.6875 23.3125 17.6875Z"
-                    stroke="white"
-                    stroke-width="1.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                </svg>
-              </div>
-              <h2 class="card-title">VAD <span>(Virtual Application Delivery)</span></h2>
-              <p class="card-des">
-                Access individual Windows applications without the full desktop load. Perfect for quick, focused tasks
-                with faster performance.
-              </p>
-            </div>
-          </div>
-          <div class="col-12 col-md-6 col-lg-4">
-            <div class="card">
-              <div class="icon-wrap">
-                <svg xmlns="http://www.w3.org/2000/svg" width="37" height="37" viewBox="0 0 37 37" fill="none">
-                  <path
-                    d="M14 30.5H18.5M18.5 30.5H23M18.5 30.5V26M18.5 26H29C29.7956 26 30.5587 25.6839 31.1213 25.1213C31.6839 24.5587 32 23.7956 32 23V9.5C32 8.70435 31.6839 7.94129 31.1213 7.37868C30.5587 6.81607 29.7956 6.5 29 6.5H8C7.20435 6.5 6.44129 6.81607 5.87868 7.37868C5.31607 7.94129 5 8.70435 5 9.5V23C5 23.7956 5.31607 24.5587 5.87868 25.1213C6.44129 25.6839 7.20435 26 8 26H18.5Z"
-                    stroke="white"
-                    stroke-width="1.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                </svg>
-              </div>
-              <h2 class="card-title">VDI <span>(Virtual Desktop Infrastructure)</span></h2>
-              <p class="card-des">
-                Connect to your organization’s on-premise Windows environments with powerful access, persistent
-                sessions, and enterprise-grade control.
-              </p>
-            </div>
-          </div>
-          <div class="col-12 col-md-6 col-lg-4">
-            <div class="card">
-              <div class="icon-wrap">
-                <svg xmlns="http://www.w3.org/2000/svg" width="37" height="37" viewBox="0 0 37 37" fill="none">
-                  <path
-                    d="M14 30.5H18.5M18.5 30.5H23M18.5 30.5V26M18.5 26H29C29.7956 26 30.5587 25.6839 31.1213 25.1213C31.6839 24.5587 32 23.7956 32 23V9.5C32 8.70435 31.6839 7.94129 31.1213 7.37868C30.5587 6.81607 29.7956 6.5 29 6.5H8C7.20435 6.5 6.44129 6.81607 5.87868 7.37868C5.31607 7.94129 5 8.70435 5 9.5V23C5 23.7956 5.31607 24.5587 5.87868 25.1213C6.44129 25.6839 7.20435 26 8 26H18.5Z"
-                    stroke="white"
-                    stroke-width="1.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                </svg>
-              </div>
-              <h2 class="card-title">AVD <span>(Azure Virtual Desktop)</span></h2>
-              <p class="card-des">
-                Securely connect to your cloud-hosted Windows desktops using Azure credentials and enjoy full desktop
-                access from any Chromebook.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section class="sec-type-2">
-      <div class="container">
-        <div class="row justify-content-center">
-          <div class="col-12 text-center">
-            <div class="tag" data-aos="fade-down" data-aos-delay="100">Setup</div>
-            <h2 class="title" data-aos="fade-up" data-aos-delay="200">Get Started in <span>3 Easy Steps</span></h2>
-            <h3 class="des" data-aos="fade-up" data-aos-delay="300">
-              Set up Virtualized Connect in minutes. No complex configs, No hassle.
-            </h3>
-          </div>
-        </div>
-        <div class="row justify-content-center">
-          <div class="col-12">
-            <div class="steps-container">
-              <!-- Horizontal Timeline -->
-              <div class="steps-timeline-horizontal">
-                <div class="timeline-line">
-                  <div class="timeline-line-progress"></div>
-                </div>
-
-                <!-- Step 1 -->
-                <div
-                  class="step-item step-visible active-step"
-                  data-aos="zoom-in"
-                  data-aos-delay="600"
-                  onclick="selectStep(1)"
-                >
-                  <div class="step-circle">
-                    <span class="step-number">01</span>
-                    <div class="circle-glow"></div>
-                    <div class="pulse-ring"></div>
-                  </div>
-                  <div class="step-content">
-                    <h3 class="step-title">Connect</h3>
-                    <p class="step-description">Link your Windows servers (on-prem or Azure)</p>
-                    <div class="step-icon">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none">
-                        <path
-                          d="M12 2C13.1 2 14 2.9 14 4C14 5.1 13.1 6 12 6C10.9 6 10 5.1 10 4C10 2.9 10.9 2 12 2ZM21 9V7L15 7.5V9M15 11.5C15.8 11.5 16.5 12.2 16.5 13V16.5C16.5 17.3 15.8 18 15 18C14.2 18 13.5 17.3 13.5 16.5V13C13.5 12.2 14.2 11.5 15 11.5M9.5 11.5C10.3 11.5 11 12.2 11 13V16.5C11 17.3 10.3 18 9.5 18C8.7 18 8 17.3 8 16.5V13C8 12.2 8.7 11.5 9.5 11.5ZM8 7.5V9H3V7L8 7.5ZM12 7.5C11.2 7.5 10.5 8.2 10.5 9V22H13.5V9C13.5 8.2 12.8 7.5 12 7.5Z"
-                          fill="currentColor"
-                        />
-                      </svg>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Step 2 -->
-                <div class="step-item step-visible" data-aos="zoom-in" data-aos-delay="800" onclick="selectStep(2)">
-                  <div class="step-circle">
-                    <span class="step-number">02</span>
-                    <div class="circle-glow"></div>
-                    <div class="pulse-ring"></div>
-                  </div>
-                  <div class="step-content">
-                    <h3 class="step-title">Configure</h3>
-                    <p class="step-description">Set up your virtual apps and desktops (VAD, VDI, AVD)</p>
-                    <div class="step-icon">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none">
-                        <path
-                          d="M12 1L3 5V11C3 16.55 6.84 21.74 12 23C17.16 21.74 21 16.55 21 11V5L12 1ZM10 17L6 13L7.41 11.59L10 14.17L16.59 7.58L18 9L10 17Z"
-                          fill="currentColor"
-                        />
-                      </svg>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Step 3 -->
-                <div class="step-item step-visible" data-aos="zoom-in" data-aos-delay="1000" onclick="selectStep(3)">
-                  <div class="step-circle">
-                    <span class="step-number">03</span>
-                    <div class="circle-glow"></div>
-                    <div class="pulse-ring"></div>
-                  </div>
-                  <div class="step-content">
-                    <h3 class="step-title">Access</h3>
-                    <p class="step-description">
-                      Our team accesses their Windows environments from Chromebooks instantly
-                    </p>
-                    <div class="step-icon">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none">
-                        <path
-                          d="M20,18C20.5,18 21,17.5 21,17C21,16.5 20.5,16 20,16C19.5,16 19,16.5 19,17C19,17.5 19.5,18 20,18ZM15,12H17L19.5,9.5C19.9,9.1 19.9,8.4 19.5,8C19.1,7.6 18.4,7.6 18,8L15.5,10.5L13.5,8.5C13.1,8.1 12.4,8.1 12,8.5C11.6,8.9 11.6,9.6 12,10L15,12ZM4,6H10V4H4A2,2 0 0,0 2,6V18A2,2 0 0,0 4,20H16A2,2 0 0,0 18,18V12H16V18H4V6Z"
-                          fill="currentColor"
-                        />
-                      </svg>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section class="sec-type-3 dark-section">
-      <div class="bg-img-4">
-        <svg xmlns="http://www.w3.org/2000/svg" width="254" height="150" viewBox="0 0 254 150" fill="none">
-          <path
-            d="M178.93 0H147.485C141.129 0 134.974 0.802861 129.087 2.27476C123.199 0.802861 117.044 0 110.688 0H79.2426C72.8867 0 66.7315 0.802861 60.8439 2.27476C54.9563 0.802861 48.8011 0 42.4451 0H11C-30.347 0 -64 33.653 -64 75C-64 116.347 -30.347 150 11 150H42.4451C48.8011 150 54.9563 149.197 60.8439 147.725C66.7315 149.197 72.8867 150 79.2426 150H110.688C117.044 150 123.199 149.197 129.087 147.725C134.974 149.197 141.129 150 147.485 150H178.93C220.277 150 253.93 116.347 253.93 75C253.93 33.653 220.277 0 178.93 0ZM79.3764 3.34523H110.822C114.836 3.34523 118.716 3.67976 122.53 4.2819C112.16 7.96165 102.86 13.8492 95.099 21.4095C87.405 13.8492 78.0383 7.96165 67.6682 4.2819C71.4817 3.67976 75.4291 3.34523 79.3764 3.34523ZM75.8974 75C75.8974 56.1998 83.19 39.0723 95.099 26.2935C107.008 39.0723 114.301 56.1998 114.301 75C114.301 93.8002 107.008 110.928 95.099 123.706C83.19 110.928 75.8974 93.8002 75.8974 75ZM92.7574 126.115C84.0598 134.679 73.1543 140.968 61.0446 144.246C30.4023 136.084 7.78858 108.185 7.78858 75C7.78858 41.8822 30.4023 13.9161 61.0446 5.7538C73.1543 8.96521 84.0598 15.3211 92.7574 23.8849C80.2462 37.2658 72.5522 55.2632 72.5522 75C72.5522 94.7368 80.2462 112.734 92.7574 126.115ZM117.646 75C117.646 55.2632 109.952 37.2658 97.4407 23.8849C106.138 15.3211 117.044 9.03212 129.153 5.7538C159.796 13.9161 182.409 41.8153 182.409 75C182.409 108.118 159.796 136.084 129.153 144.246C117.044 141.035 106.138 134.679 97.4407 126.115C109.952 112.734 117.646 94.7368 117.646 75ZM42.6459 146.655H11.2007C-28.273 146.655 -60.4541 114.541 -60.4541 75C-60.4541 35.5263 -28.3399 3.34523 11.2007 3.34523H42.6459C46.6601 3.34523 50.5406 3.67976 54.3541 4.2819C25.3176 14.5852 4.44335 42.4175 4.44335 74.9331C4.44335 107.516 25.3176 135.281 54.3541 145.584C50.5406 146.32 46.6601 146.655 42.6459 146.655ZM110.822 146.655H79.3764C75.3622 146.655 71.4817 146.32 67.6682 145.718C78.0383 142.038 87.3381 136.151 95.099 128.591C102.793 136.151 112.16 142.038 122.53 145.718C118.716 146.32 114.769 146.655 110.822 146.655ZM178.93 146.655H147.485C143.471 146.655 139.591 146.32 135.777 145.718C164.814 135.415 185.688 107.583 185.688 75.0669C185.688 42.5513 164.814 14.719 135.777 4.4157C139.591 3.81356 143.471 3.47904 147.485 3.47904H178.93C218.404 3.47904 250.585 35.5932 250.585 75.1338C250.585 114.474 218.471 146.655 178.93 146.655Z"
-            fill="white"
-            fill-opacity="0.05"
-          />
-        </svg>
-      </div>
-      <div class="bg-img-5">
-        <svg xmlns="http://www.w3.org/2000/svg" width="150" height="254" viewBox="0 0 150 254" fill="none">
-          <path
-            d="M0 75L0 106.445C0 112.801 0.802861 118.956 2.27476 124.844C0.802861 130.732 0 136.887 0 143.243L0 174.688C0 181.044 0.802861 187.199 2.27476 193.087C0.802861 198.974 0 205.129 0 211.485L0 242.93C0 284.277 33.653 317.93 75 317.93C116.347 317.93 150 284.277 150 242.93V211.485C150 205.129 149.197 198.974 147.725 193.087C149.197 187.199 150 181.044 150 174.688V143.243C150 136.887 149.197 130.732 147.725 124.844C149.197 118.956 150 112.801 150 106.445L150 75C150 33.653 116.347 3.05176e-05 75 3.05176e-05C33.653 3.05176e-05 0 33.653 0 75ZM3.34523 174.554L3.34523 143.109C3.34523 139.095 3.67976 135.214 4.2819 131.401C7.96165 141.771 13.8492 151.07 21.4095 158.831C13.8492 166.525 7.96165 175.892 4.2819 186.262C3.67976 182.449 3.34523 178.501 3.34523 174.554ZM75 178.033C56.1998 178.033 39.0723 170.74 26.2935 158.831C39.0723 146.922 56.1998 139.63 75 139.63C93.8002 139.63 110.928 146.922 123.706 158.831C110.928 170.74 93.8002 178.033 75 178.033ZM126.115 161.173C134.679 169.871 140.968 180.776 144.246 192.886C136.084 223.528 108.185 246.142 75 246.142C41.8822 246.142 13.9161 223.528 5.7538 192.886C8.96521 180.776 15.3211 169.871 23.8849 161.173C37.2658 173.684 55.2632 181.378 75 181.378C94.7368 181.378 112.734 173.684 126.115 161.173ZM75 136.285C55.2632 136.285 37.2658 143.979 23.8849 156.49C15.3211 147.792 9.03212 136.887 5.7538 124.777C13.9161 94.1347 41.8153 71.521 75 71.521C108.118 71.521 136.084 94.1347 144.246 124.777C141.035 136.887 134.679 147.792 126.115 156.49C112.734 143.979 94.7368 136.285 75 136.285ZM146.655 211.285V242.73C146.655 282.203 114.541 314.384 75 314.384C35.5263 314.384 3.34523 282.27 3.34523 242.73L3.34523 211.285C3.34523 207.27 3.67976 203.39 4.2819 199.576C14.5852 228.613 42.4175 249.487 74.9331 249.487C107.516 249.487 135.281 228.613 145.584 199.576C146.32 203.39 146.655 207.27 146.655 211.285ZM146.655 143.109V174.554C146.655 178.568 146.32 182.449 145.718 186.262C142.038 175.892 136.151 166.592 128.591 158.831C136.151 151.137 142.038 141.771 145.718 131.401C146.32 135.214 146.655 139.161 146.655 143.109ZM146.655 75L146.655 106.445C146.655 110.459 146.32 114.34 145.718 118.153C135.415 89.1169 107.583 68.2427 75.0669 68.2427C42.5513 68.2427 14.719 89.1169 4.4157 118.153C3.81356 114.34 3.47904 110.459 3.47904 106.445L3.47904 75C3.47904 35.5264 35.5932 3.34528 75.1338 3.34528C114.474 3.34528 146.655 35.4594 146.655 75Z"
-            fill="white"
-            fill-opacity="0.05"
-          />
-        </svg>
-      </div>
-      <div class="container">
-        <div class="row justify-content-center">
-          <div class="col-12 text-center">
-            <div class="tag">Features</div>
-            <h2 class="title">Everything <span>You Need</span></h2>
-            <h3 class="des">Complete. Connected. Covered.</h3>
-          </div>
-        </div>
-        <div class="row justify-content-center align-items-center">
-          <!-- Feature 1 -->
-          <div class="row justify-content-center align-items-center">
-            <div class="col-12 col-lg-5 order-2 order-lg-1 feature-item-1">
-              <div class="content">
-                <h3 class="feature-title">Direct RDP Connection</h3>
-                <p class="feature-des">
-                  Virtualized Connect offers fast, low-latency RDP access from Chromebooks to Windows desktops—no VPNs,
-                  just seamless, secure connectivity.
-                </p>
-              </div>
-            </div>
-            <div class="col-12 col-lg-7 order-1 order-lg-2 feature-item-1">
-              <div class="img-wrap">
-                <img src="../wp-content/uploads/feature-01.png" alt="" />
-              </div>
-            </div>
-          </div>
-
-          <!-- Feature 2 -->
-          <div class="row justify-content-center align-items-center">
-            <div class="col-12 col-lg-7 order-1 order-lg-1 feature-item-2">
-              <div class="img-wrap">
-                <img src="../wp-content/uploads/feature-01.png" alt="" />
-              </div>
-            </div>
-            <div class="col-12 col-lg-5 order-2 order-lg-2 feature-item-2">
-              <div class="content text-end">
-                <h3 class="feature-title">Multi-Monitor Support</h3>
-                <p class="feature-des">
-                  Work smarter with true multi-monitor support—extend your Windows desktop across multiple screens for
-                  better multitasking and productivity.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Feature 3 -->
-          <div class="row justify-content-center align-items-center">
-            <div class="col-12 col-lg-5 order-2 order-lg-1 feature-item-3">
-              <div class="content">
-                <h3 class="feature-title">USB & File Redirection</h3>
-                <p class="feature-des">
-                  Seamlessly access files and USB devices in your virtual desktop—connect printers, drives, and more
-                  while easily transferring files between your Chromebook and Windows.
-                </p>
-              </div>
-            </div>
-            <div class="col-12 col-lg-7 order-1 order-lg-2 feature-item-3">
-              <div class="img-wrap">
-                <img src="../wp-content/uploads/feature-01.png" alt="" />
-              </div>
-            </div>
-          </div>
-          <div class="row">
-            <div class="d-flex justify-content-center">
-              <a href="" class="explore-btn">
-                Explore the Features
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-                  <path
-                    d="M17 7H9C8.71667 7 8.47934 6.904 8.288 6.712C8.09667 6.52 8.00067 6.28267 8 6C7.99934 5.71733 8.09534 5.48 8.288 5.288C8.48067 5.096 8.718 5 9 5H18C18.2833 5 18.521 5.096 18.713 5.288C18.905 5.48 19.0007 5.71733 19 6V15C19 15.2833 18.904 15.521 18.712 15.713C18.52 15.905 18.2827 16.0007 18 16C17.7173 15.9993 17.48 15.9033 17.288 15.712C17.096 15.5207 17 15.2833 17 15V7ZM12 12H4C3.71667 12 3.47934 11.904 3.288 11.712C3.09667 11.52 3.00067 11.2827 3 11C2.99934 10.7173 3.09534 10.48 3.288 10.288C3.48067 10.096 3.718 10 4 10H13C13.2833 10 13.521 10.096 13.713 10.288C13.905 10.48 14.0007 10.7173 14 11V20C14 20.2833 13.904 20.521 13.712 20.713C13.52 20.905 13.2827 21.0007 13 21C12.7173 20.9993 12.48 20.9033 12.288 20.712C12.096 20.5207 12 20.2833 12 20V12Z"
-                    fill="white"
-                  />
-                </svg>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section class="sec-type-4">
-      <div class="bg-img-8">
-        <img src="../wp-content/uploads/bg-img-8.png" alt="" />
-      </div>
-      <div class="bg-img-9">
-        <img src="../wp-content/uploads/bg-img-9.png" alt="" />
-      </div>
-      <div class="container">
-        <div class="row justify-content-center">
-          <div class="col-12">
-            <div class="tag">Blogs</div>
-            <h2 class="title text-center">Insights & <span>Updates</span></h2>
-            <h3 class="des text-center">Fresh insights, smart updates.</h3>
-          </div>
-        </div>
-        <div class="row justify-content-center">
-          <div class="col-12 col-md-6 col-lg-4">
-            <div class="blog-card">
-              <div class="thumbnail-wrap">
-                <img src="../wp-content/uploads/blog-thumbnail.png" alt="" />
-              </div>
-              <div class="blog-date-wrap">
-                <svg xmlns="http://www.w3.org/2000/svg" width="21" height="22" viewBox="0 0 21 22" fill="none">
-                  <g clip-path="url(#clip0_165_191782)">
-                    <path
-                      d="M18.813 4.00007H16.4796V5.75007C16.4796 5.9186 16.4464 6.08548 16.382 6.24118C16.3175 6.39688 16.2229 6.53835 16.1038 6.65752C15.9846 6.77669 15.8431 6.87122 15.6874 6.93571C15.5317 7.00021 15.3648 7.0334 15.1963 7.0334C15.0278 7.0334 14.8609 7.00021 14.7052 6.93571C14.5495 6.87122 14.408 6.77669 14.2889 6.65752C14.1697 6.53835 14.0752 6.39688 14.0107 6.24118C13.9462 6.08548 13.913 5.9186 13.913 5.75007V4.00007H7.11714V5.75007C7.11714 6.09043 6.98193 6.41685 6.74126 6.65752C6.50059 6.89819 6.17417 7.0334 5.83381 7.0334C5.49345 7.0334 5.16703 6.89819 4.92636 6.65752C4.68568 6.41685 4.55048 6.09043 4.55048 5.75007V4.00007H2.21714C2.07832 3.99849 1.9406 4.02476 1.81211 4.07734C1.68362 4.12991 1.56698 4.20772 1.46908 4.30616C1.37119 4.4046 1.29403 4.52167 1.24217 4.65044C1.1903 4.77922 1.16479 4.91709 1.16714 5.0559V18.1109C1.16482 18.2473 1.18939 18.3827 1.23944 18.5096C1.28949 18.6365 1.36405 18.7522 1.45884 18.8503C1.55364 18.9483 1.66683 19.0267 1.79193 19.081C1.91704 19.1353 2.05161 19.1645 2.18798 19.1667H18.813C18.9493 19.1645 19.0839 19.1353 19.209 19.081C19.3341 19.0267 19.4473 18.9483 19.5421 18.8503C19.6369 18.7522 19.7115 18.6365 19.7615 18.5096C19.8116 18.3827 19.8361 18.2473 19.8338 18.1109V5.0559C19.8361 4.91954 19.8116 4.78406 19.7615 4.65719C19.7115 4.53033 19.6369 4.41457 19.5421 4.31652C19.4473 4.21847 19.3341 4.14006 19.209 4.08576C19.0839 4.03147 18.9493 4.00235 18.813 4.00007ZM5.83381 15.6667H4.66714V14.5001H5.83381V15.6667ZM5.83381 12.7501H4.66714V11.5834H5.83381V12.7501ZM5.83381 9.8334H4.66714V8.66673H5.83381V9.8334ZM9.33381 15.6667H8.16714V14.5001H9.33381V15.6667ZM9.33381 12.7501H8.16714V11.5834H9.33381V12.7501ZM9.33381 9.8334H8.16714V8.66673H9.33381V9.8334ZM12.8338 15.6667H11.6671V14.5001H12.8338V15.6667ZM12.8338 12.7501H11.6671V11.5834H12.8338V12.7501ZM12.8338 9.8334H11.6671V8.66673H12.8338V9.8334ZM16.3338 15.6667H15.1671V14.5001H16.3338V15.6667ZM16.3338 12.7501H15.1671V11.5834H16.3338V12.7501ZM16.3338 9.8334H15.1671V8.66673H16.3338V9.8334Z"
-                      fill="black"
-                    />
-                    <path
-                      d="M5.83333 6.33317C5.98804 6.33317 6.13642 6.27171 6.24581 6.16232C6.35521 6.05292 6.41667 5.90455 6.41667 5.74984V2.24984C6.41667 2.09513 6.35521 1.94675 6.24581 1.83736C6.13642 1.72796 5.98804 1.6665 5.83333 1.6665C5.67862 1.6665 5.53025 1.72796 5.42085 1.83736C5.31146 1.94675 5.25 2.09513 5.25 2.24984V5.74984C5.25 5.90455 5.31146 6.05292 5.42085 6.16232C5.53025 6.27171 5.67862 6.33317 5.83333 6.33317Z"
-                      fill="black"
-                    />
-                    <path
-                      d="M15.1663 6.33317C15.3211 6.33317 15.4694 6.27171 15.5788 6.16232C15.6882 6.05292 15.7497 5.90455 15.7497 5.74984V2.24984C15.7497 2.09513 15.6882 1.94675 15.5788 1.83736C15.4694 1.72796 15.3211 1.6665 15.1663 1.6665C15.0116 1.6665 14.8633 1.72796 14.7539 1.83736C14.6445 1.94675 14.583 2.09513 14.583 2.24984V5.74984C14.583 5.90455 14.6445 6.05292 14.7539 6.16232C14.8633 6.27171 15.0116 6.33317 15.1663 6.33317Z"
-                      fill="black"
-                    />
-                  </g>
-                  <defs>
-                    <clipPath id="clip0_165_191782">
-                      <rect width="21" height="21" fill="white" transform="translate(0 0.5)" />
-                    </clipPath>
-                  </defs>
-                </svg>
-
-                <div><p class="blog-date">19th August 2025</p></div>
-              </div>
-              <h3 class="blog-title">Unlocking Windows Power on Chromebooks</h3>
-              <p class="blog-des-title">
-                Discover how Virtualized Connect bridges the gap between ChromeOS and Windows, giving your team full
-                access to essential tools...
-              </p>
-            </div>
-          </div>
-          <div class="col-12 col-md-6 col-lg-4">
-            <div class="blog-card">
-              <div class="thumbnail-wrap">
-                <img src="../wp-content/uploads/blog-thumbnail.png" alt="" />
-              </div>
-              <div class="blog-date-wrap">
-                <svg xmlns="http://www.w3.org/2000/svg" width="21" height="22" viewBox="0 0 21 22" fill="none">
-                  <g clip-path="url(#clip0_165_191782)">
-                    <path
-                      d="M18.813 4.00007H16.4796V5.75007C16.4796 5.9186 16.4464 6.08548 16.382 6.24118C16.3175 6.39688 16.2229 6.53835 16.1038 6.65752C15.9846 6.77669 15.8431 6.87122 15.6874 6.93571C15.5317 7.00021 15.3648 7.0334 15.1963 7.0334C15.0278 7.0334 14.8609 7.00021 14.7052 6.93571C14.5495 6.87122 14.408 6.77669 14.2889 6.65752C14.1697 6.53835 14.0752 6.39688 14.0107 6.24118C13.9462 6.08548 13.913 5.9186 13.913 5.75007V4.00007H7.11714V5.75007C7.11714 6.09043 6.98193 6.41685 6.74126 6.65752C6.50059 6.89819 6.17417 7.0334 5.83381 7.0334C5.49345 7.0334 5.16703 6.89819 4.92636 6.65752C4.68568 6.41685 4.55048 6.09043 4.55048 5.75007V4.00007H2.21714C2.07832 3.99849 1.9406 4.02476 1.81211 4.07734C1.68362 4.12991 1.56698 4.20772 1.46908 4.30616C1.37119 4.4046 1.29403 4.52167 1.24217 4.65044C1.1903 4.77922 1.16479 4.91709 1.16714 5.0559V18.1109C1.16482 18.2473 1.18939 18.3827 1.23944 18.5096C1.28949 18.6365 1.36405 18.7522 1.45884 18.8503C1.55364 18.9483 1.66683 19.0267 1.79193 19.081C1.91704 19.1353 2.05161 19.1645 2.18798 19.1667H18.813C18.9493 19.1645 19.0839 19.1353 19.209 19.081C19.3341 19.0267 19.4473 18.9483 19.5421 18.8503C19.6369 18.7522 19.7115 18.6365 19.7615 18.5096C19.8116 18.3827 19.8361 18.2473 19.8338 18.1109V5.0559C19.8361 4.91954 19.8116 4.78406 19.7615 4.65719C19.7115 4.53033 19.6369 4.41457 19.5421 4.31652C19.4473 4.21847 19.3341 4.14006 19.209 4.08576C19.0839 4.03147 18.9493 4.00235 18.813 4.00007ZM5.83381 15.6667H4.66714V14.5001H5.83381V15.6667ZM5.83381 12.7501H4.66714V11.5834H5.83381V12.7501ZM5.83381 9.8334H4.66714V8.66673H5.83381V9.8334ZM9.33381 15.6667H8.16714V14.5001H9.33381V15.6667ZM9.33381 12.7501H8.16714V11.5834H9.33381V12.7501ZM9.33381 9.8334H8.16714V8.66673H9.33381V9.8334ZM12.8338 15.6667H11.6671V14.5001H12.8338V15.6667ZM12.8338 12.7501H11.6671V11.5834H12.8338V12.7501ZM12.8338 9.8334H11.6671V8.66673H12.8338V9.8334ZM16.3338 15.6667H15.1671V14.5001H16.3338V15.6667ZM16.3338 12.7501H15.1671V11.5834H16.3338V12.7501ZM16.3338 9.8334H15.1671V8.66673H16.3338V9.8334Z"
-                      fill="black"
-                    />
-                    <path
-                      d="M5.83333 6.33317C5.98804 6.33317 6.13642 6.27171 6.24581 6.16232C6.35521 6.05292 6.41667 5.90455 6.41667 5.74984V2.24984C6.41667 2.09513 6.35521 1.94675 6.24581 1.83736C6.13642 1.72796 5.98804 1.6665 5.83333 1.6665C5.67862 1.6665 5.53025 1.72796 5.42085 1.83736C5.31146 1.94675 5.25 2.09513 5.25 2.24984V5.74984C5.25 5.90455 5.31146 6.05292 5.42085 6.16232C5.53025 6.27171 5.67862 6.33317 5.83333 6.33317Z"
-                      fill="black"
-                    />
-                    <path
-                      d="M15.1663 6.33317C15.3211 6.33317 15.4694 6.27171 15.5788 6.16232C15.6882 6.05292 15.7497 5.90455 15.7497 5.74984V2.24984C15.7497 2.09513 15.6882 1.94675 15.5788 1.83736C15.4694 1.72796 15.3211 1.6665 15.1663 1.6665C15.0116 1.6665 14.8633 1.72796 14.7539 1.83736C14.6445 1.94675 14.583 2.09513 14.583 2.24984V5.74984C14.583 5.90455 14.6445 6.05292 14.7539 6.16232C14.8633 6.27171 15.0116 6.33317 15.1663 6.33317Z"
-                      fill="black"
-                    />
-                  </g>
-                  <defs>
-                    <clipPath id="clip0_165_191782">
-                      <rect width="21" height="21" fill="white" transform="translate(0 0.5)" />
-                    </clipPath>
-                  </defs>
-                </svg>
-
-                <div><p class="blog-date">19th August 2025</p></div>
-              </div>
-              <h3 class="blog-title">Unlocking Windows Power on Chromebooks</h3>
-              <p class="blog-des">
-                Discover how Virtualized Connect bridges the gap between ChromeOS and Windows, giving your team full
-                access to essential tools...
-              </p>
-            </div>
-          </div>
-          <div class="col-12 col-md-6 col-lg-4">
-            <div class="blog-card">
-              <div class="thumbnail-wrap">
-                <img src="../wp-content/uploads/blog-thumbnail.png" alt="" />
-              </div>
-              <div class="blog-date-wrap">
-                <svg xmlns="http://www.w3.org/2000/svg" width="21" height="22" viewBox="0 0 21 22" fill="none">
-                  <g clip-path="url(#clip0_165_191782)">
-                    <path
-                      d="M18.813 4.00007H16.4796V5.75007C16.4796 5.9186 16.4464 6.08548 16.382 6.24118C16.3175 6.39688 16.2229 6.53835 16.1038 6.65752C15.9846 6.77669 15.8431 6.87122 15.6874 6.93571C15.5317 7.00021 15.3648 7.0334 15.1963 7.0334C15.0278 7.0334 14.8609 7.00021 14.7052 6.93571C14.5495 6.87122 14.408 6.77669 14.2889 6.65752C14.1697 6.53835 14.0752 6.39688 14.0107 6.24118C13.9462 6.08548 13.913 5.9186 13.913 5.75007V4.00007H7.11714V5.75007C7.11714 6.09043 6.98193 6.41685 6.74126 6.65752C6.50059 6.89819 6.17417 7.0334 5.83381 7.0334C5.49345 7.0334 5.16703 6.89819 4.92636 6.65752C4.68568 6.41685 4.55048 6.09043 4.55048 5.75007V4.00007H2.21714C2.07832 3.99849 1.9406 4.02476 1.81211 4.07734C1.68362 4.12991 1.56698 4.20772 1.46908 4.30616C1.37119 4.4046 1.29403 4.52167 1.24217 4.65044C1.1903 4.77922 1.16479 4.91709 1.16714 5.0559V18.1109C1.16482 18.2473 1.18939 18.3827 1.23944 18.5096C1.28949 18.6365 1.36405 18.7522 1.45884 18.8503C1.55364 18.9483 1.66683 19.0267 1.79193 19.081C1.91704 19.1353 2.05161 19.1645 2.18798 19.1667H18.813C18.9493 19.1645 19.0839 19.1353 19.209 19.081C19.3341 19.0267 19.4473 18.9483 19.5421 18.8503C19.6369 18.7522 19.7115 18.6365 19.7615 18.5096C19.8116 18.3827 19.8361 18.2473 19.8338 18.1109V5.0559C19.8361 4.91954 19.8116 4.78406 19.7615 4.65719C19.7115 4.53033 19.6369 4.41457 19.5421 4.31652C19.4473 4.21847 19.3341 4.14006 19.209 4.08576C19.0839 4.03147 18.9493 4.00235 18.813 4.00007ZM5.83381 15.6667H4.66714V14.5001H5.83381V15.6667ZM5.83381 12.7501H4.66714V11.5834H5.83381V12.7501ZM5.83381 9.8334H4.66714V8.66673H5.83381V9.8334ZM9.33381 15.6667H8.16714V14.5001H9.33381V15.6667ZM9.33381 12.7501H8.16714V11.5834H9.33381V12.7501ZM9.33381 9.8334H8.16714V8.66673H9.33381V9.8334ZM12.8338 15.6667H11.6671V14.5001H12.8338V15.6667ZM12.8338 12.7501H11.6671V11.5834H12.8338V12.7501ZM12.8338 9.8334H11.6671V8.66673H12.8338V9.8334ZM16.3338 15.6667H15.1671V14.5001H16.3338V15.6667ZM16.3338 12.7501H15.1671V11.5834H16.3338V12.7501ZM16.3338 9.8334H15.1671V8.66673H16.3338V9.8334Z"
-                      fill="black"
-                    />
-                    <path
-                      d="M5.83333 6.33317C5.98804 6.33317 6.13642 6.27171 6.24581 6.16232C6.35521 6.05292 6.41667 5.90455 6.41667 5.74984V2.24984C6.41667 2.09513 6.35521 1.94675 6.24581 1.83736C6.13642 1.72796 5.98804 1.6665 5.83333 1.6665C5.67862 1.6665 5.53025 1.72796 5.42085 1.83736C5.31146 1.94675 5.25 2.09513 5.25 2.24984V5.74984C5.25 5.90455 5.31146 6.05292 5.42085 6.16232C5.53025 6.27171 5.67862 6.33317 5.83333 6.33317Z"
-                      fill="black"
-                    />
-                    <path
-                      d="M15.1663 6.33317C15.3211 6.33317 15.4694 6.27171 15.5788 6.16232C15.6882 6.05292 15.7497 5.90455 15.7497 5.74984V2.24984C15.7497 2.09513 15.6882 1.94675 15.5788 1.83736C15.4694 1.72796 15.3211 1.6665 15.1663 1.6665C15.0116 1.6665 14.8633 1.72796 14.7539 1.83736C14.6445 1.94675 14.583 2.09513 14.583 2.24984V5.74984C14.583 5.90455 14.6445 6.05292 14.7539 6.16232C14.8633 6.27171 15.0116 6.33317 15.1663 6.33317Z"
-                      fill="black"
-                    />
-                  </g>
-                  <defs>
-                    <clipPath id="clip0_165_191782">
-                      <rect width="21" height="21" fill="white" transform="translate(0 0.5)" />
-                    </clipPath>
-                  </defs>
-                </svg>
-
-                <div><p class="blog-date">19th August 2025</p></div>
-              </div>
-              <h3 class="blog-title">Unlocking Windows Power on Chromebooks</h3>
-              <p class="blog-des">
-                Discover how Virtualized Connect bridges the gap between ChromeOS and Windows, giving your team full
-                access to essential tools...
-              </p>
-            </div>
-          </div>
-          <div class="d-flex justify-content-center">
-            <a href="#" class="explore-btn">
-              Explore All Articles
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-                <path
-                  d="M17 7H9C8.71667 7 8.47934 6.904 8.288 6.712C8.09667 6.52 8.00067 6.28267 8 6C7.99934 5.71733 8.09534 5.48 8.288 5.288C8.48067 5.096 8.718 5 9 5H18C18.2833 5 18.521 5.096 18.713 5.288C18.905 5.48 19.0007 5.71733 19 6V15C19 15.2833 18.904 15.521 18.712 15.713C18.52 15.905 18.2827 16.0007 18 16C17.7173 15.9993 17.48 15.9033 17.288 15.712C17.096 15.5207 17 15.2833 17 15V7ZM12 12H4C3.71667 12 3.47934 11.904 3.288 11.712C3.09667 11.52 3.00067 11.2827 3 11C2.99934 10.7173 3.09534 10.48 3.288 10.288C3.48067 10.096 3.718 10 4 10H13C13.2833 10 13.521 10.096 13.713 10.288C13.905 10.48 14.0007 10.7173 14 11V20C14 20.2833 13.904 20.521 13.712 20.713C13.52 20.905 13.2827 21.0007 13 21C12.7173 20.9993 12.48 20.9033 12.288 20.712C12.096 20.5207 12 20.2833 12 20V12Z"
-                  fill="white"
-                />
-              </svg>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section class="sec-type-5 dark-section">
-      <div class="bg-img-5">
-        <svg xmlns="http://www.w3.org/2000/svg" width="228" height="113" viewBox="0 0 228 113" fill="none">
-          <path
-            d="M1.31765 2.5537C1.51299 -57.5688 45.0484 -106.096 98.5146 -105.922L97.8075 111.719C44.3415 111.485 1.12231 62.6762 1.31765 2.5537Z"
-            fill="#3F5EF4"
-          />
-          <path
-            d="M98.161 2.86809C98.3207 -46.2845 133.896 -85.9884 177.651 -85.8462L177.073 92.1576C133.372 91.955 98.0013 52.0206 98.161 2.86809Z"
-            fill="#3F5EF4"
-          />
-          <path
-            d="M177.416 3.12599C177.541 -35.1779 205.265 -66.1191 239.362 -66.0083L238.912 72.722C204.814 72.5506 177.292 41.4298 177.416 3.12599Z"
-            fill="#3F5EF4"
-          />
-        </svg>
-      </div>
-      <div class="bg-img-6">
-        <svg xmlns="http://www.w3.org/2000/svg" width="173" height="92" viewBox="0 0 173 92" fill="none">
-          <path
-            d="M173 82.0228C173 127.327 140.351 164 100.108 164L100.108 0C140.351 0.0456696 173 36.7185 173 82.0228Z"
-            fill="#3F5EF4"
-          />
-          <path
-            d="M100.109 82.0228C100.109 119.061 73.4292 149.066 40.4961 149.066L40.4961 14.9339C73.3886 14.9796 100.109 44.9846 100.109 82.0228Z"
-            fill="#3F5EF4"
-          />
-          <path
-            d="M40.4555 82.0229C40.4555 110.886 19.6642 134.269 -6 134.269L-6 29.731C19.6642 29.7767 40.4555 53.1596 40.4555 82.0229Z"
-            fill="#3F5EF4"
-          />
-        </svg>
-      </div>
-      <div class="container">
-        <div class="row justify-content-center">
-          <div class="col-12 text-center">
-            <div class="tag">FaQs</div>
-            <h2 class="title">Got Questions? <span>We’ve Got You</span></h2>
-            <h3 class="des">All the details you’re looking for.</h3>
-            <!-- FAQ Accordion -->
-            <div class="row justify-content-center">
-              <div class="col-12 col-lg-10">
-                <div class="faq-accordion">
-                  <!-- FAQ Item 1 -->
-                  <div class="faq-item" aria-expanded="false">
-                    <div class="faq-question" data-target="#faq1">
-                      <h4 class="faq-question-text">What is Virtualized Connect?</h4>
-                      <div class="faq-toggle">
-                        <i class="bi bi-plus"></i>
+              <!-- Pricing Cards -->
+              <div class="pricing-cards" data-aos="fade-up" data-aos-delay="200">
+                <!-- Starter Card -->
+                <div class="pricing-card pricing-card-starter">
+                  <div class="pricing-card-mesh"></div>
+                  <div class="pricing-card-fade"></div>
+                  <div class="pricing-card-content">
+                    <div class="pricing-card-info">
+                      <img src="../wp-content/uploads/starter-icon.svg" alt="Starter" class="pricing-icon" />
+                      <div class="pricing-headings">
+                        <h3 class="pricing-card-title">Starter</h3>
+                        <p class="pricing-card-desc">Perfect for individuals & small teams</p>
                       </div>
                     </div>
-                    <div class="faq-answer collapse" id="faq1">
-                      <p>
-                        Virtualized Connect is a secure remote desktop solution that enables seamless access from
-                        Chromebooks to Windows servers and desktops. It provides direct RDP connections without
-                        requiring VPNs, offering features like multi-monitor support, USB redirection, and file sharing
-                        capabilities.
+                    <div class="pricing-display">
+                      <div class="pricing-amount">
+                        <span class="price">$39</span>
+                        <span class="period">/month</span>
+                      </div>
+                      <a href="#" class="btn-pricing btn-pricing-secondary">Get started</a>
+                    </div>
+                  </div>
+                  <div class="pricing-features">
+                    <div class="pricing-feature">
+                      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                          d="M10 18.3333C14.6024 18.3333 18.3333 14.6024 18.3333 10C18.3333 5.39763 14.6024 1.66667 10 1.66667C5.39763 1.66667 1.66667 5.39763 1.66667 10C1.66667 14.6024 5.39763 18.3333 10 18.3333Z"
+                          stroke="#2AABEE"
+                          stroke-width="1.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                        <path
+                          d="M6.66667 10L9.16667 12.5L13.3333 7.5"
+                          stroke="#2AABEE"
+                          stroke-width="1.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                      <span>150 AI credits / month</span>
+                    </div>
+                    <div class="pricing-feature">
+                      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                          d="M10 18.3333C14.6024 18.3333 18.3333 14.6024 18.3333 10C18.3333 5.39763 14.6024 1.66667 10 1.66667C5.39763 1.66667 1.66667 5.39763 1.66667 10C1.66667 14.6024 5.39763 18.3333 10 18.3333Z"
+                          stroke="#2AABEE"
+                          stroke-width="1.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                        <path
+                          d="M6.66667 10L9.16667 12.5L13.3333 7.5"
+                          stroke="#2AABEE"
+                          stroke-width="1.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                      <span>Up to 15 workflows</span>
+                    </div>
+                    <div class="pricing-feature">
+                      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                          d="M10 18.3333C14.6024 18.3333 18.3333 14.6024 18.3333 10C18.3333 5.39763 14.6024 1.66667 10 1.66667C5.39763 1.66667 1.66667 5.39763 1.66667 10C1.66667 14.6024 5.39763 18.3333 10 18.3333Z"
+                          stroke="#2AABEE"
+                          stroke-width="1.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                        <path
+                          d="M6.66667 10L9.16667 12.5L13.3333 7.5"
+                          stroke="#2AABEE"
+                          stroke-width="1.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                      <span>Direct n8n deployment</span>
+                    </div>
+                    <div class="pricing-feature">
+                      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                          d="M10 18.3333C14.6024 18.3333 18.3333 14.6024 18.3333 10C18.3333 5.39763 14.6024 1.66667 10 1.66667C5.39763 1.66667 1.66667 5.39763 1.66667 10C1.66667 14.6024 5.39763 18.3333 10 18.3333Z"
+                          stroke="#2AABEE"
+                          stroke-width="1.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                        <path
+                          d="M6.66667 10L9.16667 12.5L13.3333 7.5"
+                          stroke="#2AABEE"
+                          stroke-width="1.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                      <span>Basic validation</span>
+                    </div>
+                    <div class="pricing-feature">
+                      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                          d="M10 18.3333C14.6024 18.3333 18.3333 14.6024 18.3333 10C18.3333 5.39763 14.6024 1.66667 10 1.66667C5.39763 1.66667 1.66667 5.39763 1.66667 10C1.66667 14.6024 5.39763 18.3333 10 18.3333Z"
+                          stroke="#2AABEE"
+                          stroke-width="1.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                        <path
+                          d="M6.66667 10L9.16667 12.5L13.3333 7.5"
+                          stroke="#2AABEE"
+                          stroke-width="1.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                      <span>Email support</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Pro Card (Featured) -->
+                <div class="pricing-card pricing-card-pro">
+                  <div class="pricing-card-mesh pricing-card-mesh-pro"></div>
+                  <div class="pricing-card-icon-bg"></div>
+                  <div class="pricing-card-fade"></div>
+                  <div class="pricing-card-content">
+                    <div class="pricing-card-info">
+                      <div class="pricing-top-row">
+                        <img src="../wp-content/uploads/pro-icon.svg" alt="Pro" class="pricing-icon pricing-icon-pro" />
+                        <span class="popular-badge">Most popular</span>
+                      </div>
+                      <div class="pricing-headings">
+                        <h3 class="pricing-card-title pricing-card-title-pro">Pro</h3>
+                        <p class="pricing-card-desc pricing-card-desc-pro">For growing teams & enterprises</p>
+                      </div>
+                    </div>
+                    <div class="pricing-display">
+                      <div class="pricing-amount">
+                        <span class="price price-pro">$79</span>
+                        <span class="period">/month</span>
+                      </div>
+                      <a href="#" class="btn-pricing btn-pricing-primary">Try free for 7 days</a>
+                    </div>
+                  </div>
+                  <div class="pricing-features pricing-features-pro">
+                    <div class="pricing-feature">
+                      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                          d="M10 18.3333C14.6024 18.3333 18.3333 14.6024 18.3333 10C18.3333 5.39763 14.6024 1.66667 10 1.66667C5.39763 1.66667 1.66667 5.39763 1.66667 10C1.66667 14.6024 5.39763 18.3333 10 18.3333Z"
+                          stroke="#2AABEE"
+                          stroke-width="1.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                        <path
+                          d="M6.66667 10L9.16667 12.5L13.3333 7.5"
+                          stroke="#2AABEE"
+                          stroke-width="1.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                      <span>500 AI credits / month</span>
+                    </div>
+                    <div class="pricing-feature">
+                      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                          d="M10 18.3333C14.6024 18.3333 18.3333 14.6024 18.3333 10C18.3333 5.39763 14.6024 1.66667 10 1.66667C5.39763 1.66667 1.66667 5.39763 1.66667 10C1.66667 14.6024 5.39763 18.3333 10 18.3333Z"
+                          stroke="#2AABEE"
+                          stroke-width="1.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                        <path
+                          d="M6.66667 10L9.16667 12.5L13.3333 7.5"
+                          stroke="#2AABEE"
+                          stroke-width="1.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                      <span>Unlimited workflows</span>
+                    </div>
+                    <div class="pricing-feature">
+                      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                          d="M10 18.3333C14.6024 18.3333 18.3333 14.6024 18.3333 10C18.3333 5.39763 14.6024 1.66667 10 1.66667C5.39763 1.66667 1.66667 5.39763 1.66667 10C1.66667 14.6024 5.39763 18.3333 10 18.3333Z"
+                          stroke="#2AABEE"
+                          stroke-width="1.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                        <path
+                          d="M6.66667 10L9.16667 12.5L13.3333 7.5"
+                          stroke="#2AABEE"
+                          stroke-width="1.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                      <span>Governor & readiness scoring</span>
+                    </div>
+                    <div class="pricing-feature">
+                      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                          d="M10 18.3333C14.6024 18.3333 18.3333 14.6024 18.3333 10C18.3333 5.39763 14.6024 1.66667 10 1.66667C5.39763 1.66667 1.66667 5.39763 1.66667 10C1.66667 14.6024 5.39763 18.3333 10 18.3333Z"
+                          stroke="#2AABEE"
+                          stroke-width="1.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                        <path
+                          d="M6.66667 10L9.16667 12.5L13.3333 7.5"
+                          stroke="#2AABEE"
+                          stroke-width="1.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                      <span>Custom node support</span>
+                    </div>
+                    <div class="pricing-feature">
+                      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                          d="M10 18.3333C14.6024 18.3333 18.3333 14.6024 18.3333 10C18.3333 5.39763 14.6024 1.66667 10 1.66667C5.39763 1.66667 1.66667 5.39763 1.66667 10C1.66667 14.6024 5.39763 18.3333 10 18.3333Z"
+                          stroke="#2AABEE"
+                          stroke-width="1.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                        <path
+                          d="M6.66667 10L9.16667 12.5L13.3333 7.5"
+                          stroke="#2AABEE"
+                          stroke-width="1.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                      <span>Priority support</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Enterprise Card -->
+                <div class="pricing-card pricing-card-enterprise">
+                  <div class="pricing-card-mesh"></div>
+                  <div class="pricing-card-fade"></div>
+                  <div class="pricing-card-content">
+                    <div class="pricing-card-info">
+                      <img src="../wp-content/uploads/enterprise-icon.svg" alt="Enterprise" class="pricing-icon" />
+                      <div class="pricing-headings">
+                        <h3 class="pricing-card-title">Enterprise</h3>
+                        <p class="pricing-card-desc">For large organizations with advanced needs</p>
+                      </div>
+                    </div>
+                    <div class="pricing-display">
+                      <div class="pricing-amount">
+                        <span class="price">Custom</span>
+                      </div>
+                      <a href="#" class="btn-pricing btn-pricing-secondary">Contact sales</a>
+                    </div>
+                  </div>
+                  <div class="pricing-features">
+                    <div class="pricing-feature">
+                      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                          d="M10 18.3333C14.6024 18.3333 18.3333 14.6024 18.3333 10C18.3333 5.39763 14.6024 1.66667 10 1.66667C5.39763 1.66667 1.66667 5.39763 1.66667 10C1.66667 14.6024 5.39763 18.3333 10 18.3333Z"
+                          stroke="#2AABEE"
+                          stroke-width="1.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                        <path
+                          d="M6.66667 10L9.16667 12.5L13.3333 7.5"
+                          stroke="#2AABEE"
+                          stroke-width="1.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                      <span>Unlimited credits</span>
+                    </div>
+                    <div class="pricing-feature">
+                      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                          d="M10 18.3333C14.6024 18.3333 18.3333 14.6024 18.3333 10C18.3333 5.39763 14.6024 1.66667 10 1.66667C5.39763 1.66667 1.66667 5.39763 1.66667 10C1.66667 14.6024 5.39763 18.3333 10 18.3333Z"
+                          stroke="#2AABEE"
+                          stroke-width="1.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                        <path
+                          d="M6.66667 10L9.16667 12.5L13.3333 7.5"
+                          stroke="#2AABEE"
+                          stroke-width="1.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                      <span>Dedicated AI agents</span>
+                    </div>
+                    <div class="pricing-feature">
+                      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                          d="M10 18.3333C14.6024 18.3333 18.3333 14.6024 18.3333 10C18.3333 5.39763 14.6024 1.66667 10 1.66667C5.39763 1.66667 1.66667 5.39763 1.66667 10C1.66667 14.6024 5.39763 18.3333 10 18.3333Z"
+                          stroke="#2AABEE"
+                          stroke-width="1.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                        <path
+                          d="M6.66667 10L9.16667 12.5L13.3333 7.5"
+                          stroke="#2AABEE"
+                          stroke-width="1.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                      <span>SLA & compliance controls</span>
+                    </div>
+                    <div class="pricing-feature">
+                      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                          d="M10 18.3333C14.6024 18.3333 18.3333 14.6024 18.3333 10C18.3333 5.39763 14.6024 1.66667 10 1.66667C5.39763 1.66667 1.66667 5.39763 1.66667 10C1.66667 14.6024 5.39763 18.3333 10 18.3333Z"
+                          stroke="#2AABEE"
+                          stroke-width="1.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                        <path
+                          d="M6.66667 10L9.16667 12.5L13.3333 7.5"
+                          stroke="#2AABEE"
+                          stroke-width="1.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                      <span>Custom Google API integrations</span>
+                    </div>
+                    <div class="pricing-feature">
+                      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                          d="M10 18.3333C14.6024 18.3333 18.3333 14.6024 18.3333 10C18.3333 5.39763 14.6024 1.66667 10 1.66667C5.39763 1.66667 1.66667 5.39763 1.66667 10C1.66667 14.6024 5.39763 18.3333 10 18.3333Z"
+                          stroke="#2AABEE"
+                          stroke-width="1.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                        <path
+                          d="M6.66667 10L9.16667 12.5L13.3333 7.5"
+                          stroke="#2AABEE"
+                          stroke-width="1.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                      <span>24/7 priority support</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7: FAQ -->
+    <section id="faq" class="section-faq">
+      <div class="section">
+        <div class="container">
+          <div class="row">
+            <div class="col-12">
+              <div class="faq-wrapper">
+                <!-- FAQ Header -->
+                <div class="faq-header" data-aos="fade-up">
+                  <span class="badge-faq">FAQ</span>
+                  <h2 class="faq-title">Frequently<br /><span class="highlight">Asked Question</span></h2>
+                </div>
+
+                <!-- FAQ Accordion -->
+                <div class="faq-accordion" data-aos="fade-up" data-aos-delay="100">
+                  <!-- FAQ Item 1 -->
+                  <div class="faq-item">
+                    <div class="faq-content">
+                      <h3 class="faq-question">What is FlowPilot AI?</h3>
+                      <p class="faq-answer">
+                        FlowPilot AI is an AI-powered platform that plans, builds, deploys, validates, and fixes n8n
+                        workflows automatically.
                       </p>
                     </div>
                   </div>
 
                   <!-- FAQ Item 2 -->
-                  <div class="faq-item" aria-expanded="false">
-                    <div class="faq-question" data-target="#faq2">
-                      <h4 class="faq-question-text">How does multi-monitor support work?</h4>
-                      <div class="faq-toggle">
-                        <i class="bi bi-plus"></i>
-                      </div>
-                    </div>
-                    <div class="faq-answer collapse" id="faq2">
-                      <p>
-                        Our multi-monitor support allows you to extend your Windows desktop across multiple screens
-                        connected to your Chromebook. This enables enhanced productivity through better workspace
-                        organization and seamless window management across all connected displays.
-                      </p>
+                  <div class="faq-item">
+                    <div class="faq-content">
+                      <h3 class="faq-question">Is FlowPilot AI compatible with n8n?</h3>
+                      <p class="faq-answer">Yes. It deploys directly into your existing n8n instance.</p>
                     </div>
                   </div>
 
                   <!-- FAQ Item 3 -->
-                  <div class="faq-item" aria-expanded="false">
-                    <div class="faq-question" data-target="#faq3">
-                      <h4 class="faq-question-text">Is my data secure during remote sessions?</h4>
-                      <div class="faq-toggle">
-                        <i class="bi bi-plus"></i>
-                      </div>
-                    </div>
-                    <div class="faq-answer collapse" id="faq3">
-                      <p>
-                        Yes, Virtualized Connect employs enterprise-grade security protocols including end-to-end
-                        encryption, secure authentication, and compliance with industry standards. All data transmitted
-                        during remote sessions is fully protected and encrypted.
-                      </p>
+                  <div class="faq-item">
+                    <div class="faq-content">
+                      <h3 class="faq-question">Do I need coding experience?</h3>
+                      <p class="faq-answer">No. Everything works through natural language.</p>
                     </div>
                   </div>
 
                   <!-- FAQ Item 4 -->
-                  <div class="faq-item" aria-expanded="false">
-                    <div class="faq-question" data-target="#faq4">
-                      <h4 class="faq-question-text">What devices and peripherals can I connect?</h4>
-                      <div class="faq-toggle">
-                        <i class="bi bi-plus"></i>
-                      </div>
-                    </div>
-                    <div class="faq-answer collapse" id="faq4">
-                      <p>
-                        Virtualized Connect supports USB redirection for various peripherals including printers,
-                        external drives, cameras, and other USB devices. You can also seamlessly transfer files between
-                        your local Chromebook and the remote Windows environment.
-                      </p>
+                  <div class="faq-item">
+                    <div class="faq-content">
+                      <h3 class="faq-question">Does it support enterprise workflows?</h3>
+                      <p class="faq-answer">Yes. Governance, scoring, and reliability are core features.</p>
                     </div>
                   </div>
                 </div>
               </div>
-              <!-- View Complete FAQ Button -->
-              <div class="d-flex justify-content-center">
-                <a href="#" class="explore-btn">
-                  View Complete FAQ
-                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-                    <path
-                      d="M17 7H9C8.71667 7 8.47934 6.904 8.288 6.712C8.09667 6.52 8.00067 6.28267 8 6C7.99934 5.71733 8.09534 5.48 8.288 5.288C8.48067 5.096 8.718 5 9 5H18C18.2833 5 18.521 5.096 18.713 5.288C18.905 5.48 19.0007 5.71733 19 6V15C19 15.2833 18.904 15.521 18.712 15.713C18.52 15.905 18.2827 16.0007 18 16C17.7173 15.9993 17.48 15.9033 17.288 15.712C17.096 15.5207 17 15.2833 17 15V7ZM12 12H4C3.71667 12 3.47934 11.904 3.288 11.712C3.09667 11.52 3.00067 11.2827 3 11C2.99934 10.7173 3.09534 10.48 3.288 10.288C3.48067 10.096 3.718 10 4 10H13C13.2833 10 13.521 10.096 13.713 10.288C13.905 10.48 14.0007 10.7173 14 11V20C14 20.2833 13.904 20.521 13.712 20.713C13.52 20.905 13.2827 21.0007 13 21C12.7173 20.9993 12.48 20.9033 12.288 20.712C12.096 20.5207 12 20.2833 12 20V12Z"
-                      fill="white"
-                    />
-                  </svg>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section class="sec-type-6">
-      <div class="container">
-        <div class="row jusfity-content-center align-items-center">
-          <div class="col-12 col-md-6">
-            <div class="content-wrap">
-              <div class="logo-wrap">
-                <img src="../wp-content/uploads/logo.png" alt="virtualized connect logo" />
-              </div>
-              <h2 class="title">
-                Try
-                <span
-                  >Virtualized <br />
-                  Connect</span
-                >
-                Today
-              </h2>
-              <p class="des">
-                Get started with a free trial or schedule a demo to see how Virtualized Connect can simplify IT, boost
-                productivity, and empower your remote workforce.
-              </p>
-              <a href="#" class="request-demo-btn">Try Virtualized Connect</a>
-            </div>
-          </div>
-          <div class="col-12 col-md-6">
-            <div class="img-wrap">
-              <img src="../wp-content/uploads/footerimg.png" alt="" />
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <footer>
-      <section class="sec-type-7 dark-section">
+    <!-- Section 8: CTA -->
+    <section id="cta" class="section-cta">
+      <div class="section">
         <div class="container">
           <div class="row justify-content-center">
             <div class="col-12">
-              <nav class="footer-nav">
-                <ul class="footer-nav-list">
-                  <li class="footer-nav-item">
-                    <a class="footer-nav-link" href="#home">Home</a>
-                  </li>
-                  <li class="footer-nav-item">
-                    <a class="footer-nav-link" href="#pricing">Pricing</a>
-                  </li>
-                  <li class="footer-nav-item">
-                    <a class="footer-nav-link" href="#features">Features</a>
-                  </li>
-                  <li class="footer-nav-item">
-                    <a class="footer-nav-link" href="#faq">FAQ</a>
-                  </li>
-                  <li class="footer-nav-item">
-                    <a class="footer-nav-link" href="#blogs">Blogs</a>
-                  </li>
-                  <li class="footer-nav-item">
-                    <a class="footer-nav-link" href="#contact">Contact Us</a>
-                  </li>
-                  <li class="footer-nav-item">
-                    <a class="footer-nav-link" href="#privacy">Privacy and Policies</a>
-                  </li>
-                </ul>
-              </nav>
+              <div class="cta-card" data-aos="fade-up">
+                <div class="cta-content">
+                  <div class="cta-text">
+                    <h2 class="cta-title">Ready to build <span class="highlight">smarter workflows?</span></h2>
+                    <div class="cta-description">
+                      <p class="cta-subtitle">Join teams automating faster with FlowPilot AI.</p>
+                      <p class="cta-body">
+                        Experience the benefits firsthand with our free Starter plan. Upgrade anytime to access advanced
+                        features and premium support tailored to your team's needs.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="cta-actions">
+                    <a href="javascript:void(0)" class="btn-cta btn-cta-primary" onclick="openSubscribeModal()">
+                      Start for free
+                      <i class="bi bi-arrow-right"></i>
+                    </a>
+                    <a href="#" class="btn-cta btn-cta-secondary">Talk to sales</a>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="footer-gradient-ellipse"></div>
+      <div class="container">
+        <div class="footer-container">
+          <!-- Links Section -->
+          <div class="footer-links">
+            <div class="footer-brand">
+              <a href="#" class="footer-logo">FlowPilot <span>AI</span></a>
+              <p class="footer-tagline">AI-powered workflow automation for modern enterprises.</p>
+            </div>
+            <div class="footer-pages">
+              <span class="footer-pages-label">Pages</span>
+              <nav class="footer-nav">
+                <a href="#" class="footer-nav-link">Product</a>
+                <a href="#" class="footer-nav-link">Pricing</a>
+                <a href="#" class="footer-nav-link">Contact Us</a>
+              </nav>
+            </div>
+          </div>
+          <!-- Credits Section -->
+          <div class="footer-credits">
+            <div class="footer-divider"></div>
+            <div class="footer-bottom">
+              <span class="footer-copyright">© 2026 - Powered by Codimite</span>
+              <div class="footer-legal">
+                <a href="#" class="footer-legal-link">Privacy Policy</a>
+                <a href="#" class="footer-legal-link">Terms & Conditions</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </footer>
 
+    <!-- Subscription Modal -->
+    <div class="subscribe-modal" id="subscribeModal">
+      <div class="subscribe-modal-overlay" onclick="closeSubscribeModal()"></div>
+      <div class="subscribe-modal-content">
+        <button class="subscribe-modal-close" onclick="closeSubscribeModal()">
+          <i class="bi bi-x-lg"></i>
+        </button>
+        <div class="subscribe-modal-header">
+          <div class="subscribe-modal-icon">
+            <i class="bi bi-envelope-paper"></i>
+          </div>
+          <h3 class="subscribe-modal-title">Start for Free</h3>
+          <p class="subscribe-modal-subtitle">Subscribe to get early access and updates about FlowPilot AI</p>
+        </div>
+        <form class="subscribe-form" id="subscribeForm" onsubmit="handleSubscribe(event)">
+          <div class="subscribe-input-wrapper">
+            <i class="bi bi-envelope"></i>
+            <input
+              type="email"
+              class="subscribe-input"
+              id="subscribeEmail"
+              placeholder="Enter your email address"
+              required
+            />
+          </div>
+          <button type="submit" class="subscribe-btn" id="subscribeBtn">
+            <span class="subscribe-btn-text">Subscribe</span>
+            <span class="subscribe-btn-loading" style="display: none">
+              <i class="bi bi-arrow-repeat"></i> Subscribing...
+            </span>
+          </button>
+        </form>
+        <p class="subscribe-note">We respect your privacy. No spam, ever.</p>
+        <div class="subscribe-success" id="subscribeSuccess" style="display: none">
+          <i class="bi bi-check-circle-fill"></i>
+          <span>Thank you! You've been subscribed successfully.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Initialize AOS -->
     <script>
-      // FAQ Accordion functionality
-      document.addEventListener("DOMContentLoaded", function () {
-        const faqQuestions = document.querySelectorAll(".faq-question");
-
-        faqQuestions.forEach((question) => {
-          question.addEventListener("click", function () {
-            const targetId = this.getAttribute("data-target").substring(1);
-            const answer = document.getElementById(targetId);
-            const faqItem = this.closest(".faq-item");
-            const toggle = this.querySelector(".faq-toggle i");
-
-            // Close other open FAQs
-            faqQuestions.forEach((otherQuestion) => {
-              if (otherQuestion !== this) {
-                const otherTargetId = otherQuestion.getAttribute("data-target").substring(1);
-                const otherAnswer = document.getElementById(otherTargetId);
-                const otherFaqItem = otherQuestion.closest(".faq-item");
-                const otherToggle = otherQuestion.querySelector(".faq-toggle i");
-
-                otherAnswer.classList.remove("show");
-                otherFaqItem.setAttribute("aria-expanded", "false");
-                otherToggle.classList.remove("bi-x");
-                otherToggle.classList.add("bi-plus");
-              }
-            });
-
-            // Toggle current FAQ
-            if (answer.classList.contains("show")) {
-              answer.classList.remove("show");
-              faqItem.setAttribute("aria-expanded", "false");
-              toggle.classList.remove("bi-x");
-              toggle.classList.add("bi-plus");
-            } else {
-              answer.classList.add("show");
-              faqItem.setAttribute("aria-expanded", "true");
-              toggle.classList.remove("bi-plus");
-              toggle.classList.add("bi-x");
-            }
-          });
-        });
-      });
-    </script>
-
-    <!-- AOS Animation Library JS -->
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <!-- GSAP Animation Library -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-
-    <script>
-      // Initialize AOS with simpler settings
       AOS.init({
-        duration: 800,
+        once: true,
         offset: 100,
-        once: false,
-        disable: false,
       });
 
-      // Simple fallback - ensure steps are visible
-      document.addEventListener("DOMContentLoaded", function () {
-        const steps = document.querySelectorAll(".step-item");
-        steps.forEach((step, index) => {
-          step.style.opacity = "1";
-          step.style.transform = "none";
+      // Navigation color change on scroll over light sections
+      const navbar = document.querySelector(".navbar-main");
+      const lightSections = document.querySelectorAll(
+        ".section-how-it-works, .section-value-proposition, .section-workflow-pipeline, .section-pricing",
+      );
 
-          // Add a simple delay for visual effect
-          setTimeout(() => {
-            step.classList.add("animate-in");
-          }, index * 200);
+      function updateNavColor() {
+        const navHeight = navbar.offsetHeight;
+        const scrollPos = window.scrollY + navHeight / 2;
+        let isOverLight = false;
+
+        lightSections.forEach((section) => {
+          const sectionTop = section.offsetTop;
+          const sectionBottom = sectionTop + section.offsetHeight;
+
+          if (scrollPos >= sectionTop && scrollPos <= sectionBottom) {
+            isOverLight = true;
+          }
         });
 
-        // Simple timeline progress animation
-        setTimeout(() => {
-          const progressLine = document.querySelector(".timeline-line-progress");
-          if (progressLine) {
-            progressLine.style.width = "100%";
-            progressLine.style.transition = "width 2s ease-out";
-          }
-        }, 1000);
-      });
-
-      // GSAP animations (with error handling)
-      try {
-        if (typeof gsap !== "undefined") {
-          gsap.registerPlugin(ScrollTrigger);
-
-          // Floating animation for step circles
-          gsap.to(".step-circle", {
-            y: -10,
-            duration: 2,
-            ease: "power1.inOut",
-            yoyo: true,
-            repeat: -1,
-            stagger: 0.3,
-          });
+        if (isOverLight) {
+          navbar.classList.add("navbar-dark-text");
+        } else {
+          navbar.classList.remove("navbar-dark-text");
         }
-      } catch (e) {
-        console.log("GSAP not loaded, using CSS animations instead");
       }
 
-      // Step Selection Functionality
-      function selectStep(stepNumber) {
-        // Remove active class from all steps
-        document.querySelectorAll(".step-item").forEach((step) => {
-          step.classList.remove("active-step");
-        });
+      window.addEventListener("scroll", updateNavColor);
+      window.addEventListener("resize", updateNavColor);
+      updateNavColor();
 
-        // Add active class to clicked step
-        const selectedStep = document.querySelectorAll(".step-item")[stepNumber - 1];
-        selectedStep.classList.add("active-step");
-
-        // Add a subtle animation to indicate selection
-        selectedStep.style.transform = "scale(1.05)";
-        setTimeout(() => {
-          selectedStep.style.transform = "";
-        }, 200);
+      // Subscription Modal Functions
+      function openSubscribeModal() {
+        document.getElementById("subscribeModal").classList.add("active");
+        document.body.style.overflow = "hidden";
       }
 
-      // Initialize on page load - different default for desktop vs mobile
-      document.addEventListener("DOMContentLoaded", function () {
-        // Check if desktop (screen width > 768px) or mobile
-        const isDesktop = window.innerWidth > 768;
-        const defaultStepIndex = isDesktop ? 1 : 0; // Desktop: 2nd step (index 1), Mobile: 1st step (index 0)
+      function closeSubscribeModal() {
+        document.getElementById("subscribeModal").classList.remove("active");
+        document.body.style.overflow = "";
+        // Reset form
+        document.getElementById("subscribeForm").reset();
+        document.getElementById("subscribeSuccess").style.display = "none";
+        document.querySelector(".subscribe-form").style.display = "flex";
+        document.querySelector(".subscribe-note").style.display = "block";
+      }
 
-        // Set default active step based on device
-        document.querySelectorAll(".step-item").forEach((step, index) => {
-          if (index === defaultStepIndex) {
-            step.classList.add("active-step");
-          } else {
-            step.classList.remove("active-step");
-          }
-        });
+      // Handle subscription form submission
+      async function handleSubscribe(event) {
+        event.preventDefault();
 
-        // Update default step if window is resized
-        window.addEventListener("resize", function () {
-          const currentIsDesktop = window.innerWidth > 768;
-          const newDefaultIndex = currentIsDesktop ? 1 : 0;
+        const email = document.getElementById("subscribeEmail").value;
+        const btn = document.getElementById("subscribeBtn");
+        const btnText = btn.querySelector(".subscribe-btn-text");
+        const btnLoading = btn.querySelector(".subscribe-btn-loading");
 
-          // Only update if no step is currently active (page just loaded)
-          const hasActiveStep = document.querySelector(".step-item.active-step");
-          if (!hasActiveStep) {
-            document.querySelectorAll(".step-item").forEach((step, index) => {
-              if (index === newDefaultIndex) {
-                step.classList.add("active-step");
-              } else {
-                step.classList.remove("active-step");
-              }
-            });
-          }
-        });
+        // Show loading state
+        btnText.style.display = "none";
+        btnLoading.style.display = "inline-flex";
+        btn.disabled = true;
+
+        try {
+          // Google Apps Script Web App URL
+          const scriptURL =
+            "https://script.google.com/a/macros/codimite.com/s/AKfycbzuq1DQs8_ZkbeyXLD4-36V0YWRlle_sh5qEU74o423NeqJkUdxAj1yFiI7D3D2VFqlnw/exec";
+
+          // For now, we'll use a direct approach with Google Forms or Apps Script
+          // You need to deploy a Google Apps Script to handle this
+          const formData = new FormData();
+          formData.append("email", email);
+          formData.append("timestamp", new Date().toISOString());
+
+          // Simulate API call (replace with actual Google Apps Script URL)
+          await new Promise((resolve) => setTimeout(resolve, 1000));
+
+          // Show success
+          document.querySelector(".subscribe-form").style.display = "none";
+          document.querySelector(".subscribe-note").style.display = "none";
+          document.getElementById("subscribeSuccess").style.display = "flex";
+
+          // Auto close after 3 seconds
+          setTimeout(() => {
+            closeSubscribeModal();
+          }, 3000);
+        } catch (error) {
+          console.error("Error:", error);
+          alert("Something went wrong. Please try again.");
+        } finally {
+          btnText.style.display = "inline";
+          btnLoading.style.display = "none";
+          btn.disabled = false;
+        }
+      }
+
+      // Close modal on Escape key
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          closeSubscribeModal();
+        }
       });
     </script>
   </body>

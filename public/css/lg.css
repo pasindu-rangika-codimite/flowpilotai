@@ -1,104 +1,194 @@
 @media (max-width: 1199.98px) {
-  :root {
-    /* Header text sizes */
-    --h1-size: 60px;
-    --h2-size: 54px;
-    --h3-size: 20px;
-    /* Paragraph text size */
-    --p-size: 16px;
-  }
-  .sec-type-1 {
-    padding-top: 100px;
+  /* Navigation */
+  .navbar-main {
+    padding: 16px 40px;
   }
 
-  .sec-type-1 .bg-img-1 {
-    display: none;
-  }
-  .sec-type-1 .bg-img-2 {
-    display: none;
-  }
-  .sec-type-1 .bg-img-3 {
-    display: none;
+  /* Hero Section */
+  .hero-section {
+    padding: 140px 60px 50px;
   }
 
-  /* FAQ Page Responsive - Large Devices */
-  .faq-page .btn-wrap {
-    gap: 8px;
-    flex-wrap: wrap;
-    justify-content: center;
+  .hero-title {
+    font-size: 56px;
+    max-width: 650px;
   }
 
-  .faq-page .faq-categories {
-    padding: 8px 16px;
-    font-size: 14px;
-    margin-bottom: 50px;
-  }
-  .search-input {
-    width: 60%;
-  }
-  .navbar {
-    padding-left: 0%;
-    padding-right: 0%;
-  }
-  .request-demo-btn {
-    font-size: 14px;
-    text-align: center;
-  }
-  .sec-type-8 .recently-blog-1 {
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+  .hero-description {
+    font-size: 18px;
+    max-width: 700px;
   }
 
-  .sec-type-8 .thumbnail-side {
-    width: 100%;
-  }
-  .sec-type-8 .img-recently-wrap img {
-    border-radius: 10px 10px 0px 0px;
-  }
-  .sec-type-8 .thumbnail-side {
-    padding-left: 0px !important;
-    padding-right: 0px !important;
-  }
-  .sec-type-8 .content-side {
-    padding: 47px 26px;
-    border-radius: 0px 0px 10px 10px;
-    padding-left: 0.75rem !important;
-    padding-right: 0.75rem !important;
-  }
-  .sec-type-8 .subcription-card {
-    margin-top: 30px;
-    width: 100%;
-  }
-  .faq-page .faq-categories {
-    margin-bottom: 10px;
-  }
-  .faq-accordion {
-    margin-top: 30px;
-  }
-  .feature-cards .card {
-    min-height: 400px;
-  }
-  /* model */
-  .modal .forminput {
-    width: 425px !important;
-  }
-  .modal .forminputtext {
-    width: 425px !important;
-  }
-  .modal .formdrown {
-    width: 425px !important;
-  }
-  .modal .file-upload-wrap {
-    width: 425px !important;
+  .hero-stat-number {
+    font-size: 32px;
   }
 
-  .modal .file-upload-wrap-inner {
-    width: 350px;
+  .hero-stat-item {
+    padding: 0 30px;
   }
-  .modal-content {
-    width: 60%;
-    border-radius: 30px;
-    max-height: 62vh;
+
+  /* Section 2: Value Proposition */
+  .section-value-proposition {
+    padding: 80px 40px;
+  }
+
+  .section-title {
+    font-size: 40px;
+  }
+
+  .section-description {
+    font-size: 18px;
+  }
+
+  .section-header {
+    margin-bottom: 60px;
+  }
+
+  .feature-card {
+    padding: 32px;
+  }
+
+  .feature-card-title {
+    font-size: 22px;
+  }
+
+  /* Section 3: How It Works */
+  .section-how-it-works {
+    padding: 80px 40px;
+  }
+
+  .section-header-light {
+    margin-bottom: 60px;
+  }
+
+  .section-title-light {
+    font-size: 40px;
+  }
+
+  .step-number {
+    font-size: 24px;
+  }
+
+  .step-agent-title {
+    font-size: 18px;
+  }
+
+  /* Section 4: Workflow Pipeline */
+  .section-workflow-pipeline {
+    padding: 80px 40px;
+  }
+
+  .pipeline-flow {
+    gap: 12px;
+    margin-top: 60px;
+  }
+
+  .pipeline-image {
+    width: 160px;
+    height: 194px;
+  }
+
+  .pipeline-item-small .pipeline-image {
+    width: 130px;
+    height: 156px;
+  }
+
+  .pipeline-arrow {
+    width: 32px;
+    height: 33px;
+  }
+
+  .pipeline-label {
+    padding: 10px 16px;
+  }
+
+  .pipeline-label span {
+    font-size: 12px;
+  }
+
+  /* Section 5: Comparison */
+  .section-comparison {
+    padding: 80px 40px;
+  }
+
+  .comparison-card-header {
+    padding: 32px 30px;
+  }
+
+  .comparison-card-title {
+    font-size: 30px;
+  }
+
+  .comparison-card-content {
+    padding: 20px;
+  }
+
+  /* Section 6: Pricing */
+  .section-pricing {
+    padding: 80px 40px;
+  }
+
+  .pricing-title {
+    font-size: 40px;
+  }
+
+  .pricing-cards {
+    gap: 24px;
+  }
+
+  .pricing-card {
+    width: 320px;
+    padding: 28px;
+  }
+
+  .pricing-card-pro {
+    width: 380px;
+  }
+
+  .price {
+    font-size: 26px;
+  }
+
+  .price-pro {
+    font-size: 32px;
+  }
+
+  /* Section 7: FAQ */
+  .section-faq {
+    padding: 80px 40px;
+  }
+
+  .faq-wrapper {
+    gap: 60px;
+  }
+
+  .faq-title {
+    font-size: 40px;
+  }
+
+  .faq-question {
+    font-size: 22px;
+  }
+
+  /* Section 8: CTA */
+  .section-cta {
+    padding: 80px 40px;
+  }
+
+  .cta-card {
+    padding: 0 40px;
+  }
+
+  .cta-title {
+    font-size: 40px;
+  }
+
+  /* Footer */
+  .site-footer {
+    padding: 80px 40px;
+  }
+
+  .footer-pages {
+    min-width: auto;
   }
 }

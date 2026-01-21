@@ -1,2 +1,5 @@
 node_modules
 .build
+
+# VS Code MCP config (contains API tokens)
+.vscode/mcp.json
